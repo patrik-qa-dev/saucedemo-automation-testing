@@ -96,9 +96,9 @@ test.describe('7 Edge Cases', () => {
 
     /**
      * BUG-42 | Severity: Low | 7 Edge Cases › Verify the links and basic accessibility
-     * Step:     Check the "Terms of Service
-     * Expected: Privacy Policy" text in the footer.
-     * Actual:   They are links to the documents. | They are plain text, not links.
+     * Step:     Check the "Terms of Service | Privacy Policy" text in the footer.
+     * Expected: They are links to the documents.
+     * Actual:   They are plain text, not links.
      */
     test('Step 2 - Check the "Terms of Service | Privacy Policy" text in the footer', { annotation: { type: 'bug', description: 'BUG-42' } }, async ({ edgeCases }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
@@ -137,7 +137,7 @@ test.describe('7 Edge Cases', () => {
      * Expected: An error page is shown and the product cannot be bought.
      * Actual:   An "ITEM NOT FOUND" page with the price "$√-1" and an active "Add to cart" button is shown.
      */
-    test('Step 1 - Open /inventory-item.html?id=99', { annotation: { type: 'bug', description: 'BUG-44' } }, async ({ productList, edgeCases }) => {
+    test('Step 1 - Open https://www.saucedemo.com/inventory-item.html?id=99', { annotation: { type: 'bug', description: 'BUG-44' } }, async ({ productList, edgeCases }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       await edgeCases.openNonExistentProduct(data.nonExistentProductId);
@@ -264,7 +264,7 @@ test.describe('7 Edge Cases', () => {
      * Expected: The user is redirected to "Checkout: Your Information".
      * Actual:   The Overview page opens and the order can be finished without any customer data – with every user.
      */
-    test('Step 1 - Open checkout-step-two.html directly, without entering customer data', { annotation: { type: 'bug', description: 'BUG-50' } }, async ({ page, checkoutOverview }) => {
+    test('Step 1 - With products in the cart open checkout-step-two.html directly, without entering customer data', { annotation: { type: 'bug', description: 'BUG-50' } }, async ({ page, checkoutOverview }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       await checkoutOverview.addProductsFromInventory(BACKPACK);

@@ -105,9 +105,9 @@ describe('7 Edge Cases', () => {
 
     /**
      * BUG-42 | Severity: Low | 7 Edge Cases › Verify the links and basic accessibility
-     * Step:     Check the "Terms of Service
-     * Expected: Privacy Policy" text in the footer.
-     * Actual:   They are links to the documents. | They are plain text, not links.
+     * Step:     Check the "Terms of Service | Privacy Policy" text in the footer.
+     * Expected: They are links to the documents.
+     * Actual:   They are plain text, not links.
      */
     itKnownBug('Step 2 - Check the "Terms of Service | Privacy Policy" text in the footer', 'BUG-42', () => {
       edgeCases.footerLinkTexts().should('include.members', data.legalLinks);
@@ -138,7 +138,7 @@ describe('7 Edge Cases', () => {
      * Expected: An error page is shown and the product cannot be bought.
      * Actual:   An "ITEM NOT FOUND" page with the price "$√-1" and an active "Add to cart" button is shown.
      */
-    itKnownBug('Step 1 - Open /inventory-item.html?id=99', 'BUG-44', () => {
+    itKnownBug('Step 1 - Open https://www.saucedemo.com/inventory-item.html?id=99', 'BUG-44', () => {
       edgeCases.openNonExistentProduct(data.nonExistentProductId);
       productList.detailsName().should('be.visible');
       productList.detailsAddToCartButton().should('not.exist');
@@ -251,7 +251,7 @@ describe('7 Edge Cases', () => {
      * Expected: The user is redirected to "Checkout: Your Information".
      * Actual:   The Overview page opens and the order can be finished without any customer data – with every user.
      */
-    itKnownBug('Step 1 - Open checkout-step-two.html directly, without entering customer data', 'BUG-50', () => {
+    itKnownBug('Step 1 - With products in the cart open checkout-step-two.html directly, without entering customer data', 'BUG-50', () => {
       overview.addProductsFromInventory(BACKPACK);
       overview.openDirectly();
       cy.location('pathname').should('eq', URLS.checkoutStepOne);
