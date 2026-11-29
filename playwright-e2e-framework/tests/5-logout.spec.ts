@@ -31,7 +31,7 @@ test.describe('5 Logout', () => {
    */
   test(
     'Case 2 - Verify Reset App State',
-    { annotation: { type: 'bug', description: 'BUG-01 – after Reset App State the product button still shows "Remove"' } },
+    { annotation: { type: 'bug', description: 'BUG-01' } },
     async ({ logout }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
