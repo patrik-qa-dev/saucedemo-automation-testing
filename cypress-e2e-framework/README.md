@@ -1,5 +1,11 @@
 # Sauce Demo – Cypress E2E Framework
 
+[![E2E Tests](https://github.com/patrik-qa-dev/saucedemo-automation-testing/actions/workflows/e2e.yml/badge.svg)](https://github.com/patrik-qa-dev/saucedemo-automation-testing/actions/workflows/e2e.yml)
+![Cypress](https://img.shields.io/badge/Cypress-16-69D3A7?logo=cypress&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![Report](https://img.shields.io/badge/report-Mochawesome-orange)
+![Known bugs](https://img.shields.io/badge/known%20bugs-51%20automated-orange)
+
 End-to-end and visual regression tests for **[saucedemo.com](https://www.saucedemo.com)** written with
 **Cypress + TypeScript**: the same test cases as the
 [Playwright framework](../playwright-e2e-framework), and the same structure.

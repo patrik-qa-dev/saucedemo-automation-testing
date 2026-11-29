@@ -1,5 +1,11 @@
 # Sauce Demo – Playwright E2E Framework
 
+[![E2E Tests](https://github.com/patrik-qa-dev/saucedemo-automation-testing/actions/workflows/e2e.yml/badge.svg)](https://github.com/patrik-qa-dev/saucedemo-automation-testing/actions/workflows/e2e.yml)
+![Playwright](https://img.shields.io/badge/Playwright-1.65-2EAD33?logo=playwright&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-133%20passing-brightgreen)
+![Known bugs](https://img.shields.io/badge/known%20bugs-51%20automated-orange)
+
 End-to-end and visual regression tests for **[saucedemo.com](https://www.saucedemo.com)** written with
 **Playwright + TypeScript**. Every automated test mirrors a manual test case from
 [`saucedemo-manual-test-cases.xlsx`](../saucedemo-manual-test-cases.xlsx) **1:1, with the same numbering** – and every bug found during manual
