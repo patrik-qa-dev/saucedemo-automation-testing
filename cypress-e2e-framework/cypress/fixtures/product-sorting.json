@@ -1,0 +1,88 @@
+{
+  "options": [
+    "Name (A to Z)",
+    "Name (Z to A)",
+    "Price (low to high)",
+    "Price (high to low)"
+  ],
+  "nameAToZ": {
+    "option": "Name (A to Z)",
+    "names": [
+      "Sauce Labs Backpack",
+      "Sauce Labs Bike Light",
+      "Sauce Labs Bolt T-Shirt",
+      "Sauce Labs Fleece Jacket",
+      "Sauce Labs Onesie",
+      "Test.allTheThings() T-Shirt (Red)"
+    ],
+    "first": "Sauce Labs Backpack",
+    "last": "Test.allTheThings() T-Shirt (Red)"
+  },
+  "nameZToA": {
+    "option": "Name (Z to A)",
+    "names": [
+      "Test.allTheThings() T-Shirt (Red)",
+      "Sauce Labs Onesie",
+      "Sauce Labs Fleece Jacket",
+      "Sauce Labs Bolt T-Shirt",
+      "Sauce Labs Bike Light",
+      "Sauce Labs Backpack"
+    ],
+    "first": "Test.allTheThings() T-Shirt (Red)",
+    "last": "Sauce Labs Backpack"
+  },
+  "priceLowToHigh": {
+    "option": "Price (low to high)",
+    "names": [
+      "Sauce Labs Onesie",
+      "Sauce Labs Bike Light",
+      "Sauce Labs Bolt T-Shirt",
+      "Test.allTheThings() T-Shirt (Red)",
+      "Sauce Labs Backpack",
+      "Sauce Labs Fleece Jacket"
+    ],
+    "prices": [
+      7.99,
+      9.99,
+      15.99,
+      15.99,
+      29.99,
+      49.99
+    ],
+    "first": {
+      "name": "Sauce Labs Onesie",
+      "price": "$7.99"
+    },
+    "last": {
+      "name": "Sauce Labs Fleece Jacket",
+      "price": "$49.99"
+    }
+  },
+  "priceHighToLow": {
+    "option": "Price (high to low)",
+    "names": [
+      "Sauce Labs Fleece Jacket",
+      "Sauce Labs Backpack",
+      "Sauce Labs Bolt T-Shirt",
+      "Test.allTheThings() T-Shirt (Red)",
+      "Sauce Labs Bike Light",
+      "Sauce Labs Onesie"
+    ],
+    "prices": [
+      49.99,
+      29.99,
+      15.99,
+      15.99,
+      9.99,
+      7.99
+    ],
+    "first": {
+      "name": "Sauce Labs Fleece Jacket",
+      "price": "$49.99"
+    },
+    "last": {
+      "name": "Sauce Labs Onesie",
+      "price": "$7.99"
+    }
+  }
+}

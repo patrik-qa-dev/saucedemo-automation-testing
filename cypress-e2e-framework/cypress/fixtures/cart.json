@@ -1,0 +1,15 @@
+{
+  "products": [
+    "backpack",
+    "bikeLight"
+  ],
+  "columnHeaders": {
+    "quantity": "QTY",
+    "description": "Description"
+  },
+  "quantity": "1",
+  "buttons": {
+    "continueShopping": "Continue Shopping",
+    "checkout": "Checkout"
+  }
+}

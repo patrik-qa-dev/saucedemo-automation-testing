@@ -1,0 +1,20 @@
+{
+  "products": [
+    "backpack",
+    "boltTShirt"
+  ],
+  "placeholders": {
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "postalCode": "Zip/Postal Code"
+  },
+  "buttons": {
+    "cancel": "Cancel",
+    "continue": "Continue"
+  },
+  "errors": {
+    "firstNameRequired": "Error: First Name is required",
+    "lastNameRequired": "Error: Last Name is required",
+    "postalCodeRequired": "Error: Postal Code is required"
+  }
+}

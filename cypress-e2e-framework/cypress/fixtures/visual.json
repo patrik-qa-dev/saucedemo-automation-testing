@@ -1,0 +1,51 @@
+{
+  "cartProducts": [
+    "backpack",
+    "bikeLight"
+  ],
+  "detailsProduct": "backpack",
+  "pages": [
+    {
+      "key": "login",
+      "no": 1,
+      "name": "Login page",
+      "snapshot": "login-page"
+    },
+    {
+      "key": "products",
+      "no": 2,
+      "name": "Products page",
+      "snapshot": "products-page"
+    },
+    {
+      "key": "productDetails",
+      "no": 3,
+      "name": "Product details page",
+      "snapshot": "product-details-page"
+    },
+    {
+      "key": "cart",
+      "no": 4,
+      "name": "Cart page",
+      "snapshot": "cart-page"
+    },
+    {
+      "key": "checkoutInformation",
+      "no": 5,
+      "name": "Checkout Information page",
+      "snapshot": "checkout-information-page"
+    },
+    {
+      "key": "checkoutOverview",
+      "no": 6,
+      "name": "Checkout Overview page",
+      "snapshot": "checkout-overview-page"
+    },
+    {
+      "key": "checkoutComplete",
+      "no": 7,
+      "name": "Checkout Complete page",
+      "snapshot": "checkout-complete-page"
+    }
+  ]
+}

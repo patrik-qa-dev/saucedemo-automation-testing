@@ -1,0 +1,83 @@
+{
+  "dynamicCatalog": {
+    "subItems": [
+      "Lazy Load",
+      "Spinner",
+      "Slider"
+    ],
+    "spinnerProductCount": 6,
+    "sliderOrder": [
+      "Sauce Labs Bike Light",
+      "Sauce Labs Bolt T-Shirt",
+      "Sauce Labs Onesie",
+      "Test.allTheThings() T-Shirt (Red)",
+      "Sauce Labs Backpack",
+      "Sauce Labs Fleece Jacket"
+    ]
+  },
+  "footerLinks": [
+    {
+      "name": "X",
+      "testId": "social-x",
+      "href": "https://x.com/saucelabs"
+    },
+    {
+      "name": "Facebook",
+      "testId": "social-facebook",
+      "href": "https://www.facebook.com/saucelabs"
+    },
+    {
+      "name": "LinkedIn",
+      "testId": "social-linkedin",
+      "href": "https://www.linkedin.com/company/sauce-labs/"
+    }
+  ],
+  "aboutUrl": "https://saucelabs.com/",
+  "legalLinks": [
+    "Terms of Service",
+    "Privacy Policy"
+  ],
+  "nonExistentProductId": 99,
+  "emptyCartTotals": {
+    "itemTotal": "Item total: $0.00",
+    "total": "Total: $0.00"
+  },
+  "spacesCustomer": {
+    "firstName": "   ",
+    "lastName": "   ",
+    "postalCode": "   "
+  },
+  "longInput": {
+    "nameLength": 300,
+    "postalCodeLength": 100
+  },
+  "maxFieldLength": 100,
+  "xssInput": "<script>alert(1)</script>",
+  "specialUsers": [
+    "problem_user",
+    "performance_glitch_user",
+    "error_user",
+    "visual_user"
+  ],
+  "pdf": {
+    "timezoneId": "Europe/Budapest",
+    "products": [
+      "backpack",
+      "bikeLight"
+    ],
+    "expectedLines": [
+      "Sauce Labs Backpack",
+      "29.99",
+      "Sauce Labs Bike Light",
+      "9.99",
+      "Item total",
+      "39.98",
+      "Tax",
+      "3.20",
+      "Total",
+      "43.18"
+    ],
+    "fileNamePattern": "^swag-labs-order-\\d{4}-\\d{2}-\\d{2}_\\d{2}-\\d{2}-\\d{2}\\.pdf$",
+    "shipToHeading": "SHIP TO"
+  }
+}

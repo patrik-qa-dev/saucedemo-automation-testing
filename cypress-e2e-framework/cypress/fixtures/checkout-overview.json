@@ -1,0 +1,16 @@
+{
+  "products": [
+    "backpack",
+    "boltTShirt"
+  ],
+  "quantity": "1",
+  "paymentInformation": "SauceCard #31337",
+  "shippingInformation": "Free Pony Express Delivery!",
+  "totals": {
+    "itemTotal": "Item total: $45.98",
+    "tax": "Tax: $3.68",
+    "total": "Total: $49.66"
+  },
+  "completeHeader": "Thank you for your order!",
+  "cartCountAfterCancel": "2"
+}

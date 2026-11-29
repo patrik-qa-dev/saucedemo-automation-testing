@@ -1,0 +1,26 @@
+{
+  "orderProducts": [
+    "backpack",
+    "bikeLight"
+  ],
+  "orderTotals": {
+    "itemTotal": "Item total: $39.98",
+    "tax": "Tax: $3.20",
+    "total": "Total: $43.18"
+  },
+  "addableByProblemAndErrorUser": [
+    "backpack",
+    "bikeLight",
+    "onesie"
+  ],
+  "priceFormat": "^\\$\\d+\\.\\d{2}$",
+  "priceFormatRenders": 20,
+  "maxLoadTimeMs": 2000,
+  "aboutUrl": "https://saucelabs.com/",
+  "lastNameRequiredError": "Error: Last Name is required",
+  "cartIcon": {
+    "maxDistanceFromRightEdge": 80,
+    "maxTop": 30
+  },
+  "spinnerProductCount": 6
+}

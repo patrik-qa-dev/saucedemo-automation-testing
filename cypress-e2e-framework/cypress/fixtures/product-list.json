@@ -1,0 +1,25 @@
+{
+  "productCount": 6,
+  "defaultSort": "Name (A to Z)",
+  "footerLinks": [
+    {
+      "name": "X",
+      "testId": "social-x",
+      "href": "https://x.com/saucelabs"
+    },
+    {
+      "name": "Facebook",
+      "testId": "social-facebook",
+      "href": "https://www.facebook.com/saucelabs"
+    },
+    {
+      "name": "LinkedIn",
+      "testId": "social-linkedin",
+      "href": "https://www.linkedin.com/company/sauce-labs/"
+    }
+  ],
+  "copyright": "Sauce Labs. All Rights Reserved.",
+  "firstProduct": "backpack",
+  "secondProduct": "bikeLight",
+  "detailsProduct": "backpack"
+}
