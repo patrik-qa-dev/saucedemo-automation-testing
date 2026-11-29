@@ -201,3 +201,7 @@ request to `main`, in parallel with the Playwright job:
 3. `npm test`
 4. uploads the Mochawesome report and the visual diffs as artifacts
 5. on `main`, publishes the report to **GitHub Pages**: [`/cypress/`](https://patrik-qa-dev.github.io/saucedemo-automation-testing/cypress/)
+
+---
+
+*Test automation by an ISTQB-certified QA engineer. Feel free to reach out if you need automated tests like this for your product – with detailed, customer-friendly reports.*

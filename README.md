@@ -84,3 +84,7 @@ demo password from the test data is used.
 
 [`.github/workflows/update-visual-baseline.yml`](.github/workflows/update-visual-baseline.yml) is started by hand
 and writes and commits the Linux visual baseline of one or both frameworks.
+
+---
+
+*Test automation by an ISTQB-certified QA engineer. Feel free to reach out if you need automated tests like this for your product – with detailed, customer-friendly reports.*

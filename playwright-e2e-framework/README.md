@@ -197,3 +197,7 @@ request to `main`, in parallel with the Cypress job:
 3. `npx playwright test`
 4. uploads the HTML report as an artifact (and the test results on failure)
 5. on `main`, publishes the report to **GitHub Pages**: [`/playwright/`](https://patrik-qa-dev.github.io/saucedemo-automation-testing/playwright/)
+
+---
+
+*Test automation by an ISTQB-certified QA engineer. Feel free to reach out if you need automated tests like this for your product – with detailed, customer-friendly reports.*
