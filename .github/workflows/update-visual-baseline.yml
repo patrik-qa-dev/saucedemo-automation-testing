@@ -1,0 +1,95 @@
+name: Update visual baseline (Linux)
+
+# Run it by hand (Actions → "Update visual baseline (Linux)" → Run workflow) when
+#  - the Linux baseline is not committed yet, or
+#  - the application changed ON PURPOSE and the new look is the correct one.
+# It writes the *-linux.png baseline with standard_user for the chosen framework(s) and commits it.
+on:
+  workflow_dispatch:
+    inputs:
+      framework:
+        description: Which framework's baseline to update
+        type: choice
+        options: [both, playwright, cypress]
+        default: both
+
+# The two jobs push to the same branch – never run two updates at the same time.
+concurrency:
+  group: update-visual-baseline
+  cancel-in-progress: false
+
+jobs:
+  playwright:
+    if: ${{ inputs.framework != 'cypress' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: playwright-e2e-framework
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: playwright-e2e-framework/package-lock.json
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+
+      - name: Write the baseline (8 Visual › Case 1 only)
+        run: npm run test:visual:update
+        env:
+          SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
+
+      - name: Commit the Linux baseline
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/__screenshots__/*-linux.png
+          git diff --cached --quiet && echo "Baseline unchanged." && exit 0
+          git commit -m "test(playwright): update the Linux visual baseline"
+          git pull --rebase
+          git push
+
+  cypress:
+    # Runs after the Playwright job (if any), so the two pushes don't race.
+    needs: playwright
+    if: ${{ !cancelled() && inputs.framework != 'playwright' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: cypress-e2e-framework
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: cypress-e2e-framework/package-lock.json
+
+      - run: |
+          npm ci
+          npx cypress install
+
+      - name: Write the baseline (8 Visual › Case 1 only)
+        run: npm run test:visual:update
+        env:
+          SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
+
+      - name: Commit the Linux baseline
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cypress-image-diff-screenshots/baseline/*-linux.png
+          git diff --cached --quiet && echo "Baseline unchanged." && exit 0
+          git commit -m "test(cypress): update the Linux visual baseline"
+          git pull --rebase
+          git push

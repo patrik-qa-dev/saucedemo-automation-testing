@@ -1,0 +1,188 @@
+name: E2E Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# A newer push to the same branch cancels the older, still running workflow.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  playwright:
+    name: Playwright – type-check and run the tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: playwright-e2e-framework
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: playwright-e2e-framework/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check (tsc --noEmit)
+        run: npm run typecheck
+
+      - name: Install the Chromium browser
+        run: npx playwright install --with-deps chromium
+
+      # The committed baseline is per platform (…-win32.png, …-linux.png). If the Linux baseline
+      # is not in the repo yet, Case 1 creates it from standard_user before the comparison runs.
+      # Commit it permanently with the "Update visual baseline (Linux)" workflow.
+      - name: Create the Linux visual baseline if it is missing
+        run: |
+          if ! ls tests/__screenshots__/*-linux.png >/dev/null 2>&1; then
+            echo "::warning::No Playwright Linux visual baseline in the repo - creating it from standard_user for this run."
+            npm run test:visual:update
+          fi
+
+      - name: Run the Playwright tests
+        run: npx playwright test
+        env:
+          SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
+
+      - name: Upload the HTML report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-e2e-framework/playwright-report/
+          retention-days: 30
+
+      - name: Upload the test results (videos, traces, diff images)
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: playwright-e2e-framework/test-results/
+          retention-days: 7
+
+  cypress:
+    name: Cypress – type-check and run the tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: cypress-e2e-framework
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: cypress-e2e-framework/package-lock.json
+
+      - name: Install dependencies and the Cypress binary
+        run: |
+          npm ci
+          npx cypress install
+          npx cypress verify
+
+      - name: Type-check (tsc --noEmit)
+        run: npm run typecheck
+
+      - name: Create the Linux visual baseline if it is missing
+        run: |
+          if ! ls cypress-image-diff-screenshots/baseline/*-linux.png >/dev/null 2>&1; then
+            echo "::warning::No Cypress Linux visual baseline in the repo - creating it from standard_user for this run."
+            npm run test:visual:update
+          fi
+
+      - name: Run the Cypress tests
+        run: npm test
+        env:
+          SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
+
+      - name: Upload the Mochawesome report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-report
+          path: cypress-e2e-framework/cypress/reports/html/
+          retention-days: 30
+
+      - name: Upload the visual diff report and screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-visual-diff
+          path: |
+            cypress-e2e-framework/cypress-image-diff-html-report/
+            cypress-e2e-framework/cypress-image-diff-screenshots/
+            cypress-e2e-framework/cypress/screenshots/
+          retention-days: 7
+
+  deploy-reports:
+    name: Publish both reports to GitHub Pages
+    needs: [playwright, cypress]
+    # Publish the reports of main even when tests failed – that is when they are needed most.
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: playwright-report
+          path: site/playwright
+
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: cypress-report
+          path: site/cypress
+
+      - name: Write the landing page
+        run: |
+          cat > site/index.html <<'EOF'
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>Sauce Demo E2E reports</title>
+            <style>
+              body { font-family: system-ui, sans-serif; max-width: 640px; margin: 48px auto; padding: 0 16px; color: #1f2328; background: #fff; }
+              a { display: block; margin: 12px 0; padding: 16px; border: 1px solid #d0d7de; border-radius: 8px; color: #0969da; text-decoration: none; font-size: 18px; }
+              a:hover { background: #f6f8fa; }
+            </style>
+          </head>
+          <body>
+            <h1>Sauce Demo – E2E test reports</h1>
+            <p>Latest run on <code>main</code>.</p>
+            <a href="playwright/">Playwright – HTML report</a>
+            <a href="cypress/">Cypress – Mochawesome report</a>
+          </body>
+          </html>
+          EOF
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
