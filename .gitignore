@@ -1,0 +1,8 @@
+# Personal working notes (not part of the portfolio)
+/PROMPT.md
+/portfolio-3-vasarnap-terv.md
+
+# Dependencies and OS files (each framework has its own .gitignore as well)
+node_modules/
+.DS_Store
+Thumbs.db
