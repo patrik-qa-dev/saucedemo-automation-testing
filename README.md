@@ -65,5 +65,3 @@ demo password from the test data is used.
 
 [`.github/workflows/update-visual-baseline.yml`](.github/workflows/update-visual-baseline.yml) is started by hand
 and writes and commits the Linux visual baseline of one or both frameworks.
-
-One-time setup: *Settings → Pages → Source: **GitHub Actions***. Optionally add a `SAUCE_PASSWORD` repository secret.

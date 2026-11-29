@@ -198,5 +198,3 @@ The **Playwright** job of [`.github/workflows/e2e.yml`](../.github/workflows/e2e
 3. `npx playwright test`
 4. uploads `playwright-report/` as an artifact (and `test-results/` on failure)
 5. on `main`, publishes the report to **GitHub Pages** (`/playwright/`, next to the Cypress report)
-
-One-time setup: *Settings → Pages → Source: **GitHub Actions***. Optionally add a `SAUCE_PASSWORD` secret.

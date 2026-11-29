@@ -187,4 +187,4 @@ For CI, run the **"Update visual baseline (Linux)"** workflow. It writes and com
 
 The **Cypress** job of [`.github/workflows/e2e.yml`](../.github/workflows/e2e.yml) (repository root) runs on every push and pull request to `main`: `npm ci` → typecheck →
 (Linux baseline if missing) → `npm test` → Mochawesome report + visual diffs as artifacts → on `main` the
-report is published to **GitHub Pages** (`/cypress/`, next to the Playwright report) (*Settings → Pages → Source: GitHub Actions*).
+report is published to **GitHub Pages** (`/cypress/`, next to the Playwright report).
