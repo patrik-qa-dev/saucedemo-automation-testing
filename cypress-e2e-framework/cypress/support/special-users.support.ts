@@ -1,5 +1,5 @@
 import { BaseSupport } from './common/base.support';
-import { type Product } from './common/data';
+import { type Product, URLS } from './common/data';
 import { productListSupport as productList } from './product-list.support';
 import { cartSupport as cart } from './cart.support';
 
@@ -7,6 +7,11 @@ export interface AddRemoveResult {
   name: string;
   added: boolean;
   removed: boolean;
+}
+
+export interface ListAndCartPrice {
+  list: string;
+  cart: string;
 }
 
 /**
@@ -103,6 +108,44 @@ export class SpecialUsersSupport extends BaseSupport {
       );
     });
     return cy.then(() => shown);
+  }
+
+  /**
+   * Reads the price of a product on the Products page, adds it to the cart and reads its price in the cart.
+   * visual_user's cart shows a different price only intermittently (BUG-32, roughly every 2nd–6th fresh login),
+   * so it is repeated – each attempt after a new login – until the two prices differ, at most `maxAttempts` times.
+   * Yields every attempt; with the bug present, the last one has different prices.
+   */
+  listAndCartPricesUntilDifferent(
+    product: Product,
+    maxAttempts: number,
+    username: string,
+    prices: ListAndCartPrice[] = [],
+  ): Cypress.Chainable<ListAndCartPrice[]> {
+    if (prices.length > 0) {
+      cy.clearCookies();
+      cy.loginViaUi(username);
+      cy.location('pathname', { timeout: 15_000 }).should('eq', URLS.inventory);
+    }
+    return productList
+      .card(product)
+      .find('[data-test="inventory-item-price"]')
+      .invoke('text')
+      .then((list) => {
+        this.addToCart(product);
+        this.openCart();
+        return cart
+          .item(product)
+          .find('[data-test="inventory-item-price"]')
+          .invoke('text')
+          .then((cartPrice) => {
+            const all = [...prices, { list, cart: cartPrice }];
+            if (list !== cartPrice || all.length >= maxAttempts) return cy.wrap(all, { log: false });
+            // Empty the cart for the next attempt (the cart is kept in localStorage, even after logging in again).
+            this.removeFromCart(product);
+            return this.listAndCartPricesUntilDifferent(product, maxAttempts, username, all);
+          });
+      });
   }
 
   /** The prices are re-rendered on every sort change: toggles the sorting and collects every price text. */

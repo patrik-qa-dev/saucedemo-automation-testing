@@ -579,12 +579,11 @@ describe('6 Special Users', () => {
      * Step:     Open the cart and compare the prices with the Products page.
      * Expected: The prices in the cart match the Products page.
      * Actual:   The cart shows different (the real) prices, e.g. Backpack $29.99 vs $57.04 on the list.
+     *           Intermittent: it happens only after about every 2nd–6th login, so the test repeats the step.
      */
     itKnownBug('Step 6 - Open the cart and compare the prices with the Products page', 'BUG-32', () => {
-      productList.card(BACKPACK).find('[data-test="inventory-item-price"]').invoke('text').then((listPrice) => {
-        productList.addToCart(BACKPACK);
-        productList.openCart();
-        cart.item(BACKPACK).find('[data-test="inventory-item-price"]').should('have.text', listPrice);
+      specialUsers.listAndCartPricesUntilDifferent(BACKPACK, data.cartPriceAttempts, USERS.visual).then((prices) => {
+        prices.forEach(({ list, cart: cartPrice }, i) => expect(cartPrice, `cart price after login #${i + 1}`).to.equal(list));
       });
     });
 

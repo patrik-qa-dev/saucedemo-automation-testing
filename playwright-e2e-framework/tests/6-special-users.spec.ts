@@ -649,14 +649,14 @@ test.describe('6 Special Users', () => {
      * Step:     Open the cart and compare the prices with the Products page.
      * Expected: The prices in the cart match the Products page.
      * Actual:   The cart shows different (the real) prices, e.g. Backpack $29.99 vs $57.04 on the list.
+     *           Intermittent: it happens only after about every 2nd–6th login, so the test repeats the step.
      */
-    test('Step 6 - Open the cart and compare the prices with the Products page', { annotation: { type: 'bug', description: 'BUG-32' } }, async ({ productList, cart }) => {
+    test('Step 6 - Open the cart and compare the prices with the Products page', { annotation: { type: 'bug', description: 'BUG-32' } }, async ({ login, specialUsers }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
-      const listPrice = await productList.card(BACKPACK).price.textContent();
-      await productList.addToCart(BACKPACK);
-      await productList.openCart();
-      await expect(cart.item(BACKPACK).price).toHaveText(listPrice ?? '');
+      test.setTimeout(120_000);
+      const prices = await specialUsers.listAndCartPricesUntilDifferent(BACKPACK, data.cartPriceAttempts, () => login.switchUser(user));
+      prices.forEach(({ list, cart }, i) => expect(cart, `cart price after login #${i + 1}`).toBe(list));
     });
 
     /**

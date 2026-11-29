@@ -19,6 +19,8 @@ export const specialUsersData = {
   priceFormat: /^\$\d+\.\d{2}$/,
   /** How many times the prices are re-rendered for the price format check (they are random). */
   priceFormatRenders: 20,
+  /** BUG-32 is intermittent – how many fresh logins the cart price check tries at most. */
+  cartPriceAttempts: 30,
   maxLoadTimeMs: 2_000,
   aboutUrl: 'https://saucelabs.com/',
   lastNameRequiredError: 'Error: Last Name is required',
