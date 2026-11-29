@@ -1,11 +1,5 @@
 # Sauce Demo – Test Automation (Playwright & Cypress)
 
-[![E2E Tests](https://github.com/patrik-qa-dev/saucedemo-automation-testing/actions/workflows/e2e.yml/badge.svg)](https://github.com/patrik-qa-dev/saucedemo-automation-testing/actions/workflows/e2e.yml)
-![Playwright](https://img.shields.io/badge/Playwright-1.65-2EAD33?logo=playwright&logoColor=white)
-![Cypress](https://img.shields.io/badge/Cypress-16-69D3A7?logo=cypress&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
-![Known bugs](https://img.shields.io/badge/known%20bugs-51%20automated-orange)
-
 End-to-end and visual regression test automation for **[saucedemo.com](https://www.saucedemo.com)**, built
 twice – with **Playwright** and with **Cypress** – from the same manual test cases.
 
