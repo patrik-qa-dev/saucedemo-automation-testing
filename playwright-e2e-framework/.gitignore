@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Playwright output (generated on every run)
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/tests/**/*-actual.png
+/tests/**/*-diff.png
+
+# Saved login state (storageState) – contains the session cookie
+/.auth/
+
+# Secrets and local settings
+.env
+.env.*
+
+# Logs, build info, OS files
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
