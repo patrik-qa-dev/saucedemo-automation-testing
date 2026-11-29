@@ -68,8 +68,9 @@ So the pipeline stays green, and the report still lists every open bug.
 - **Spinner of `performance_glitch_user`** – the manual run measured it ~1 s slower, but the automated runs
   showed that the Spinner delay is random for *every* user (0.9 – 2.9 s). It was not a real bug, so the step and
   its bug were removed from the manual workbook as well (the bugs were renumbered).
-- **BUG-34** (`visual_user`: cart price ≠ list price) is intermittent – it shows up after about every
-  2nd–6th login, so the test repeats the check with a fresh login until the prices differ (at most 30 times).
+- **BUG-34** (`visual_user`: cart price ≠ list price) – the app code shows why: the list renders a new random
+  price on every render, the cart always uses the real one. The test waits for the cart page before it reads the
+  price, because the Products page also has a Backpack card with a price.
 - **BUG-29** (no "Generate PDF order" button for `error_user`) – `standard_user` doesn't get this button
   either when the Complete page is opened by URL. It is most likely a side effect of BUG-27 + BUG-51.
 

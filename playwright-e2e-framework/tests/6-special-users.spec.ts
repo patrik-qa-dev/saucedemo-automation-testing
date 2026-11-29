@@ -51,7 +51,8 @@ async function expectPagesToMatchBaseline(visual: VisualSupport, user: string, p
   for (const key of pages) {
     await test.step(`Compare the ${key} page with the baseline`, async () => {
       await visual.openPage(key, { user, cartProducts: data.orderProducts, detailsProduct: PRODUCTS.backpack, customer: data.customer });
-      await expect.soft(visual.page).toHaveScreenshot(data.snapshots[key as keyof typeof data.snapshots], FULL_PAGE);
+      // A longer timeout: performance_glitch_user renders slowly, the screenshot may need more than the default 5 s.
+      await expect.soft(visual.page).toHaveScreenshot(data.snapshots[key as keyof typeof data.snapshots], { ...FULL_PAGE, timeout: 15_000 });
     });
   }
 }
@@ -692,14 +693,16 @@ test.describe('6 Special Users', () => {
      * Step:     Open the cart and compare the prices with the Products page.
      * Expected: The prices in the cart match the Products page.
      * Actual:   The cart shows different (the real) prices, e.g. Backpack $29.99 vs $57.04 on the list.
-     *           Intermittent: it happens only after about every 2nd–6th login, so the test repeats the step.
      */
-    test('Step 6 - Open the cart and compare the prices with the Products page', { annotation: { type: 'bug', description: 'BUG-34' } }, async ({ login, specialUsers }) => {
+    test('Step 6 - Open the cart and compare the prices with the Products page', { annotation: { type: 'bug', description: 'BUG-34' } }, async ({ page, productList, cart }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
-      test.setTimeout(120_000);
-      const prices = await specialUsers.listAndCartPricesUntilDifferent(BACKPACK, data.cartPriceAttempts, () => login.switchUser(user));
-      prices.forEach(({ list, cart }, i) => expect(cart, `cart price after login #${i + 1}`).toBe(list));
+      const listPrice = await productList.card(BACKPACK).price.textContent();
+      await productList.addToCart(BACKPACK);
+      await productList.openCart();
+      // Wait for the cart page: the Products page has a Backpack card with a price, too.
+      await expect(page).toHaveURL(URL_PATTERNS.cart);
+      await expect(cart.item(BACKPACK).price).toHaveText(listPrice ?? '');
     });
 
     /**

@@ -10,11 +10,6 @@ export interface AddRemoveResult {
   removed: boolean;
 }
 
-export interface ListAndCartPrice {
-  list: string;
-  cart: string;
-}
-
 /** What the hidden page /inventory-long.html does for a user (compared with standard_user's result). */
 export interface LongPageResult {
   productCount: number;
@@ -67,32 +62,6 @@ export class SpecialUsersSupport extends BaseSupport {
   }
 
   // ---------- Products page ----------
-
-  /**
-   * Reads the price of a product on the Products page, adds it to the cart and reads its price in the cart.
-   * visual_user's cart shows a different price only intermittently (BUG-34, roughly every 2nd–6th fresh login),
-   * so it is repeated – each attempt after `logInAgain` – until the two prices differ, at most `maxAttempts` times.
-   * Returns every attempt; with the bug present, the last one has different prices.
-   */
-  async listAndCartPricesUntilDifferent(
-    product: Product,
-    maxAttempts: number,
-    logInAgain: () => Promise<void>,
-  ): Promise<ListAndCartPrice[]> {
-    const prices: ListAndCartPrice[] = [];
-    for (let i = 0; i < maxAttempts; i++) {
-      if (i > 0) await logInAgain();
-      const list = (await this.productList.card(product).price.textContent()) ?? '';
-      await this.addToCart(product);
-      await this.openCart();
-      const cart = (await this.cart.item(product).price.textContent()) ?? '';
-      prices.push({ list, cart });
-      if (list !== cart) break;
-      // Empty the cart for the next attempt (the cart is kept in localStorage, even after logging in again).
-      await this.removeFromCart(product);
-    }
-    return prices;
-  }
 
   /** Clicks on the "Add to cart" button of every product (some of them do not react for problem_user). */
   async clickAddToCartOfEvery(products: readonly Product[]): Promise<void> {

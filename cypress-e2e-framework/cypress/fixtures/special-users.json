@@ -15,7 +15,6 @@
   ],
   "priceFormat": "^\\$\\d+\\.\\d{2}$",
   "priceFormatRenders": 20,
-  "cartPriceAttempts": 30,
   "maxLoadTimeMs": 2000,
   "aboutUrl": "https://saucelabs.com/",
   "lastNameRequiredError": "Error: Last Name is required",

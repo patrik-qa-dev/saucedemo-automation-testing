@@ -19,8 +19,6 @@ export const specialUsersData = {
   priceFormat: /^\$\d+\.\d{2}$/,
   /** How many times the prices are re-rendered for the price format check (they are random). */
   priceFormatRenders: 20,
-  /** BUG-34 is intermittent – how many fresh logins the cart price check tries at most. */
-  cartPriceAttempts: 30,
   /** The hidden page /inventory-long.html – what standard_user gets (the CORRECT behaviour). */
   longPage: {
     correctResult: {
