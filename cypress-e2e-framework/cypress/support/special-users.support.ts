@@ -14,6 +14,15 @@ export interface ListAndCartPrice {
   cart: string;
 }
 
+/** What the hidden page /inventory-long.html does for a user (compared with standard_user's result). */
+export interface LongPageResult {
+  productCount: number;
+  brokenImages: number;
+  firstNameAfterZToA: string;
+  sortAlerts: string[];
+  addedProducts: number;
+}
+
 /**
  * Methods of e2e/6-special-users.cy.ts – measurements and checks for the bug-hunting users
  * (problem_user, performance_glitch_user, error_user, visual_user).
@@ -59,6 +68,50 @@ export class SpecialUsersSupport extends BaseSupport {
       productList.detailsName().then(($name) => opened.push($name.text()));
     });
     return cy.then(() => opened);
+  }
+
+  /** Clicks on every product IMAGE (not the name) and returns the name shown on the opened details page. */
+  openedDetailsNamesViaImages(products: Product[]): Cypress.Chainable<string[]> {
+    const opened: string[] = [];
+    products.forEach((product) => {
+      this.openProducts();
+      this.productImageLink(product).click();
+      this.waitForDetailsPage();
+      productList.detailsName().then(($name) => opened.push($name.text()));
+    });
+    return cy.then(() => opened);
+  }
+
+  // ---------- hidden page /inventory-long.html ----------
+
+  /** Number of product images that show the broken "sl-404" picture. */
+  brokenImageCount(): Cypress.Chainable<number> {
+    return productList.imageSources().then((sources) => sources.filter((src) => src.includes('sl-404')).length);
+  }
+
+  /**
+   * Checks the hidden page the same way for every user: number of products, broken images,
+   * sorting (Z to A) with the alerts it shows, and how many "Add to cart" buttons work.
+   */
+  checkLongProductList(): Cypress.Chainable<LongPageResult> {
+    const sortAlerts: string[] = [];
+    cy.on('window:alert', (message: string) => {
+      sortAlerts.push(message);
+    });
+    const result: Partial<LongPageResult> = { sortAlerts };
+    this.openLongProducts();
+    this.productNames().then(($names) => (result.productCount = $names.length));
+    this.brokenImageCount().then((count) => (result.brokenImages = count));
+    this.sortDropdown().select('Name (Z to A)');
+    this.productNames().first().then(($name) => (result.firstNameAfterZToA = $name.text()));
+
+    // Fresh page in the default order, then click on the button of every card.
+    this.openLongProducts();
+    cy.getByTestId('inventory-item').each(($card) => {
+      cy.wrap($card).find('button').click();
+    });
+    cy.get('body').then(($body) => (result.addedProducts = $body.find('[data-test^="remove-"]').length));
+    return cy.then(() => result as LongPageResult);
   }
 
   /** Opens the details page of every product and tries "Add to cart" and "Remove" there. */
@@ -112,7 +165,7 @@ export class SpecialUsersSupport extends BaseSupport {
 
   /**
    * Reads the price of a product on the Products page, adds it to the cart and reads its price in the cart.
-   * visual_user's cart shows a different price only intermittently (BUG-32, roughly every 2nd–6th fresh login),
+   * visual_user's cart shows a different price only intermittently (BUG-34, roughly every 2nd–6th fresh login),
    * so it is repeated – each attempt after a new login – until the two prices differ, at most `maxAttempts` times.
    * Yields every attempt; with the bug present, the last one has different prices.
    */

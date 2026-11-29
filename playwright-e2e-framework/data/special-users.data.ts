@@ -19,8 +19,25 @@ export const specialUsersData = {
   priceFormat: /^\$\d+\.\d{2}$/,
   /** How many times the prices are re-rendered for the price format check (they are random). */
   priceFormatRenders: 20,
-  /** BUG-32 is intermittent – how many fresh logins the cart price check tries at most. */
+  /** BUG-34 is intermittent – how many fresh logins the cart price check tries at most. */
   cartPriceAttempts: 30,
+  /** The hidden page /inventory-long.html – what standard_user gets (the CORRECT behaviour). */
+  longPage: {
+    correctResult: {
+      productCount: 22,
+      brokenImages: 0,
+      firstNameAfterZToA: 'Test.allTheThings() T-Shirt (Red) (XXL)',
+      sortAlerts: [] as string[],
+      addedProducts: 22,
+    },
+  },
+  /** Lines the PDF receipt must contain. */
+  pdfLines: {
+    /** performance_glitch_user orders the Red T-Shirt. */
+    performanceGlitch: ['Test.allTheThings() T-Shirt (Red)', '15.99', 'Tax', '1.28', 'Total', '17.27'],
+    /** visual_user: the receipt shows the REAL prices, not the random ones of the list. */
+    visual: ['Sauce Labs Backpack', '29.99', 'Sauce Labs Bike Light', '9.99', 'Total', '43.18'],
+  },
   maxLoadTimeMs: 2_000,
   aboutUrl: 'https://saucelabs.com/',
   lastNameRequiredError: 'Error: Last Name is required',

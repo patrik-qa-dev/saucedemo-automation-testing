@@ -12,6 +12,9 @@ export class CheckoutInformationSupport extends BaseSupport {
   cancelButton = (): Element => cy.getByTestId('cancel');
   continueButton = (): Element => cy.getByTestId('continue');
   errorMessage = (): Element => cy.getByTestId('error');
+  errorCloseButton = (): Element => cy.getByTestId('error-button');
+  /** The red "x" icons of the fields with an error. */
+  errorIcons = (): Element => cy.get('.error_icon');
 
   /** Precondition: the products are in the cart and the Information page is displayed. */
   openWith(...products: Product[]): void {

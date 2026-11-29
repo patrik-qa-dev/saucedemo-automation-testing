@@ -61,6 +61,7 @@
   "urls": {
     "login": "/",
     "inventory": "/inventory.html",
+    "inventoryLong": "/inventory-long.html",
     "cart": "/cart.html",
     "checkoutStepOne": "/checkout-step-one.html",
     "checkoutStepTwo": "/checkout-step-two.html",

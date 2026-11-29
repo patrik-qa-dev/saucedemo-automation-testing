@@ -111,6 +111,54 @@ export class EdgeCasesSupport extends BaseSupport {
   }
 
   /** Clicks on "Generate PDF order", waits for the download and reads the text of the PDF. */
+  // ---------- hidden page /inventory-long.html (Case 8) ----------
+
+  longPageProductNames(): Cypress.Chainable<string[]> {
+    this.openLongProducts();
+    return this.productNames().then(($names) => [...$names].map((name) => name.innerText));
+  }
+
+  /** Clicks on a product name of the long list and waits for the details page. */
+  openLongProductDetails(name: string): void {
+    this.openLongProducts();
+    this.productNames().filter((_, el) => el.innerText === name).first().click();
+    this.waitForDetailsPage();
+  }
+
+  /** Adds size variants on the long list by the slug of their "Add to cart" button. */
+  addLongVariantsToCart(slugs: string[]): void {
+    this.openLongProducts();
+    slugs.forEach((slug) => cy.getByTestId(`add-to-cart-${slug}`).click());
+  }
+
+  // ---------- session and keyboard (Case 9) ----------
+
+  /** Expiry (Unix seconds) of the session-username cookie, -1 when there is no such cookie. */
+  sessionCookieExpiry(): Cypress.Chainable<number> {
+    return cy.getCookie('session-username').then((cookie) => cookie?.expiry ?? -1);
+  }
+
+  /** The product ids kept in the browser's localStorage (the cart of the app). */
+  cartInLocalStorage(): Cypress.Chainable<number[]> {
+    return cy.window().then((win) => {
+      const value = win.localStorage.getItem('cart-contents');
+      return value ? (JSON.parse(value) as number[]) : [];
+    });
+  }
+
+  /** data-test of the element that has the keyboard focus ("" for the page body). */
+  focusedTestId(): Cypress.Chainable<string> {
+    return cy.document().then((doc) => doc.activeElement?.getAttribute('data-test') ?? '');
+  }
+
+  /** The style that can show the focus (outline, shadow, border) – to compare a focused and an unfocused field. */
+  focusRelevantStyle(element: () => Element): Cypress.Chainable<string> {
+    return element().then(($el) => {
+      const style = getComputedStyle($el[0]!);
+      return `outline: ${style.outlineStyle} ${style.outlineWidth} ${style.outlineColor}; shadow: ${style.boxShadow}; border: ${style.borderColor}; background: ${style.backgroundColor}`;
+    });
+  }
+
   downloadPdfReceipt(generateButton: () => Element): Cypress.Chainable<PdfReceipt> {
     cy.task('clearDownloads');
     generateButton().click();

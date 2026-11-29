@@ -34,7 +34,7 @@ export const edgeCasesData = {
   xssInput: '<script>alert(1)</script>',
   specialUsers: [USERS.problem, USERS.performanceGlitch, USERS.error, USERS.visual],
   pdf: {
-    /** The browser time zone of the PDF test – must differ from UTC to reveal BUG-49. */
+    /** The browser time zone of the PDF test – must differ from UTC to reveal BUG-52. */
     timezoneId: 'Europe/Budapest',
     products: [PRODUCTS.backpack, PRODUCTS.bikeLight],
     expectedLines: [
@@ -52,4 +52,22 @@ export const edgeCasesData = {
     fileNamePattern: /^swag-labs-order-\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}\.pdf$/,
     shipToHeading: 'SHIP TO',
   },
+  /** Case 8 – the hidden page /inventory-long.html */
+  longPage: {
+    productCount: 22,
+    /** A size variant whose details page is checked. */
+    sizeVariant: 'Sauce Labs Fleece Jacket (M)',
+    /** Size variants added to the cart: the slug of their button and their name. */
+    variants: [
+      { slug: 'sauce-labs-bolt-t-shirt-(m)', name: 'Sauce Labs Bolt T-Shirt (M)' },
+      { slug: 'sauce-labs-fleece-jacket-(l)', name: 'Sauce Labs Fleece Jacket (L)' },
+      { slug: 'test.allthethings()-t-shirt-(red)-(s)', name: 'Test.allTheThings() T-Shirt (Red) (S)' },
+    ],
+  },
+  /** Case 9 – navigation, session and keyboard handling */
+  unknownUrl: '/valami-nem-letezo-oldal',
+  /** Waiting time between two reads of the session cookie – enough to see whether its expiry is renewed. */
+  sessionActivityWaitMs: 2_000,
+  loggedOutError: /^Epic sadface: You can only access '.+' when you are logged in.$/,
+  loginTabOrder: ['username', 'password', 'login-button'],
 } as const;

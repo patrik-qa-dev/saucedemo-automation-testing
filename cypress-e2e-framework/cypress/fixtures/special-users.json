@@ -23,5 +23,32 @@
     "maxDistanceFromRightEdge": 80,
     "maxTop": 30
   },
-  "spinnerProductCount": 6
+  "spinnerProductCount": 6,
+  "longPage": {
+    "correctResult": {
+      "productCount": 22,
+      "brokenImages": 0,
+      "firstNameAfterZToA": "Test.allTheThings() T-Shirt (Red) (XXL)",
+      "sortAlerts": [],
+      "addedProducts": 22
+    }
+  },
+  "pdfLines": {
+    "performanceGlitch": [
+      "Test.allTheThings() T-Shirt (Red)",
+      "15.99",
+      "Tax",
+      "1.28",
+      "Total",
+      "17.27"
+    ],
+    "visual": [
+      "Sauce Labs Backpack",
+      "29.99",
+      "Sauce Labs Bike Light",
+      "9.99",
+      "Total",
+      "43.18"
+    ]
+  }
 }

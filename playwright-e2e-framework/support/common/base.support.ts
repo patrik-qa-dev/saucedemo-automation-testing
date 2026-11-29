@@ -70,6 +70,12 @@ export class BaseSupport {
     await expect(this.inventoryList).toBeVisible();
   }
 
+  /** Opens the hidden page /inventory-long.html (22 products). Slow users need ~10 s. */
+  async openLongProducts(): Promise<void> {
+    await this.goto(URLS.inventoryLong);
+    await expect(this.inventoryList).toBeVisible({ timeout: 20_000 });
+  }
+
   async openProductDetailsById(id: number): Promise<void> {
     await this.goto(URLS.productDetails(id));
     await this.waitForDetailsPage();
@@ -130,6 +136,11 @@ export class BaseSupport {
 
   productTitleLink(product: Product): Locator {
     return this.page.getByTestId(`item-${product.id}-title-link`);
+  }
+
+  /** The image of a product card – it is a link to the details page, too. */
+  productImageLink(product: Product): Locator {
+    return this.page.getByTestId(`item-${product.id}-img-link`);
   }
 
   async addToCart(...products: Product[]): Promise<void> {

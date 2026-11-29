@@ -18,6 +18,7 @@ test.use({ storageState: LOGGED_OUT });
 
 const ALL = data.products;
 const [BACKPACK, BIKE_LIGHT] = data.orderProducts;
+const RED_T_SHIRT = PRODUCTS.redTShirt;
 
 /** Shared steps: the same checks are made for every special user. */
 async function expectDynamicCatalogFooterAndAltTexts(edgeCases: EdgeCasesSupport, { checkAbout = true } = {}): Promise<void> {
@@ -242,7 +243,31 @@ test.describe('6 Special Users', () => {
       await expect(checkoutOverview.cartBadge).toBeHidden();
     });
 
-    test('Step 14 - Check the Dynamic Catalog pages, the footer links and the image alt texts', async ({ edgeCases }) => {
+    /**
+     * BUG-14 | Severity: High | 6 Special Users › Verify the application with problem_user
+     * Step:     Click on the product IMAGES (not the names) one by one.
+     * Expected: Every image opens its own product.
+     * Actual:   The images open the wrong product too (next id), the Fleece Jacket image opens "ITEM NOT FOUND".
+     */
+    test('Step 14 - Click on the product IMAGES (not the names) one by one', { annotation: { type: 'bug', description: 'BUG-14' } }, async ({ specialUsers }) => {
+      // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
+      test.fail();
+      expect(await specialUsers.openedDetailsNamesViaImages(ALL)).toEqual(ALL.map((p) => p.name));
+    });
+
+    /**
+     * BUG-15 | Severity: Medium | 6 Special Users › Verify the application with problem_user
+     * Step:     Open the hidden page /inventory-long.html.
+     * Expected: The 22 products work like for standard_user.
+     * Actual:   Same bugs as on the Products page: all 22 images broken, sorting does not work, only 11 of 22 "Add to cart" buttons react.
+     */
+    test('Step 15 - Open the hidden page /inventory-long.html', { annotation: { type: 'bug', description: 'BUG-15' } }, async ({ specialUsers }) => {
+      // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
+      test.fail();
+      expect(await specialUsers.checkLongProductList()).toEqual(data.longPage.correctResult);
+    });
+
+    test('Step 16 - Check the Dynamic Catalog pages, the footer links and the image alt texts', async ({ edgeCases }) => {
       // The About link of problem_user is BUG-11 (Step 11), so it is not checked here again.
       await expectDynamicCatalogFooterAndAltTexts(edgeCases, { checkAbout: false });
     });
@@ -255,12 +280,12 @@ test.describe('6 Special Users', () => {
     test.describe.configure({ timeout: 120_000 });
 
     /**
-     * BUG-14 | Severity: Medium | 6 Special Users › Verify the application with performance_glitch_user
+     * BUG-16 | Severity: Medium | 6 Special Users › Verify the application with performance_glitch_user
      * Step:     Log in as "performance_glitch_user".
      * Expected: The Products page is displayed within 2 seconds.
      * Actual:   The Products page appears after ~5.0 s (5005 ms).
      */
-    test('Step 1 - Log in as "performance_glitch_user"', { annotation: { type: 'bug', description: 'BUG-14' } }, async ({ login, specialUsers }) => {
+    test('Step 1 - Log in as "performance_glitch_user"', { annotation: { type: 'bug', description: 'BUG-16' } }, async ({ login, specialUsers }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       await login.open();
@@ -284,12 +309,12 @@ test.describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-15 | Severity: Medium | 6 Special Users › Verify the application with performance_glitch_user
+     * BUG-17 | Severity: Medium | 6 Special Users › Verify the application with performance_glitch_user
      * Step:     Open a product, then click on "Back to products".
      * Expected: The Products page is displayed within 2 seconds.
      * Actual:   The Products page loads in ~5.0 s (5005 ms).
      */
-    test('Step 4 - Open a product, then click on "Back to products"', { annotation: { type: 'bug', description: 'BUG-15' } }, async ({ login, productList, specialUsers }) => {
+    test('Step 4 - Open a product, then click on "Back to products"', { annotation: { type: 'bug', description: 'BUG-17' } }, async ({ login, productList, specialUsers }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       await login.loginAs(user);
@@ -300,12 +325,12 @@ test.describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-16 | Severity: Medium | 6 Special Users › Verify the application with performance_glitch_user
+     * BUG-18 | Severity: Medium | 6 Special Users › Verify the application with performance_glitch_user
      * Step:     Open the cart and click on "Continue Shopping".
      * Expected: The Products page is displayed within 2 seconds.
      * Actual:   The Products page loads in ~5.0 s (5003 ms).
      */
-    test('Step 5 - Open the cart and click on "Continue Shopping"', { annotation: { type: 'bug', description: 'BUG-16' } }, async ({ login, cart, specialUsers }) => {
+    test('Step 5 - Open the cart and click on "Continue Shopping"', { annotation: { type: 'bug', description: 'BUG-18' } }, async ({ login, cart, specialUsers }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       await login.loginAs(user);
@@ -324,12 +349,12 @@ test.describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-17 | Severity: Medium | 6 Special Users › Verify the application with performance_glitch_user
+     * BUG-19 | Severity: Medium | 6 Special Users › Verify the application with performance_glitch_user
      * Step:     Click on the "Back Home" button.
      * Expected: The Products page is displayed within 2 seconds.
      * Actual:   The Products page loads in ~5.0 s (5002 ms).
      */
-    test('Step 7 - Click on the "Back Home" button', { annotation: { type: 'bug', description: 'BUG-17' } }, async ({ login, checkoutOverview, specialUsers }) => {
+    test('Step 7 - Click on the "Back Home" button', { annotation: { type: 'bug', description: 'BUG-19' } }, async ({ login, checkoutOverview, specialUsers }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       await login.loginAs(user);
@@ -340,12 +365,12 @@ test.describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-18 | Severity: Medium | 6 Special Users › Verify the application with performance_glitch_user
+     * BUG-20 | Severity: Medium | 6 Special Users › Verify the application with performance_glitch_user
      * Step:     Click on "All Items" in the menu and on "Cancel" on the Overview page.
      * Expected: The Products page is displayed within 2 seconds.
      * Actual:   Both take ~5.0 s (5008 ms / 5007 ms).
      */
-    test('Step 8 - Click on "All Items" in the menu and on "Cancel" on the Overview page', { annotation: { type: 'bug', description: 'BUG-18' } }, async ({ login, checkoutOverview, specialUsers }) => {
+    test('Step 8 - Click on "All Items" in the menu and on "Cancel" on the Overview page', { annotation: { type: 'bug', description: 'BUG-20' } }, async ({ login, checkoutOverview, specialUsers }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       await login.loginAs(user);
@@ -361,24 +386,26 @@ test.describe('6 Special Users', () => {
       test.info().annotations.push({ type: 'measured', description: `All Items ${allItemsMs} ms, Cancel ${cancelMs} ms` });
     });
 
-    /**
-     * BUG-19 | Severity: Low | 6 Special Users › Verify the application with performance_glitch_user
-     * Step:     Open Dynamic Catalog › Spinner and measure until the products appear.
-     * Expected: About the same as for standard_user (~1.9 s).
-     * Actual:   The products appear after ~2.95 s – about 1 s slower than for standard_user.
-     */
-    test('Step 9 - Open Dynamic Catalog › Spinner and measure until the products appear', { annotation: { type: 'bug', description: 'BUG-19' } }, async ({ login, edgeCases, specialUsers }) => {
-      // Known bug (see the ticket above) – but it cannot be automated reliably:
-      // The automated runs showed that the Spinner delay is RANDOM for both users (0.9 – 2.9 s), so a
-      // timing assertion would be flaky either way. The bug cannot be confirmed reliably → fixme.
-      test.fixme(true, 'BUG-19 is not reproducible deterministically: the Spinner delay is random for every user');
+    test('Step 9 - Click on the product images one by one', async ({ login, specialUsers }) => {
       await login.loginAs(user);
-      await edgeCases.openDynamicCatalogMenu();
-      const ms = await specialUsers.measureUntilVisible(() => edgeCases.spinnerLink.click(), edgeCases.spinnerProducts.first());
-      expect(ms).toBeLessThan(data.maxLoadTimeMs);
+      expect(await specialUsers.openedDetailsNamesViaImages(ALL)).toEqual(ALL.map((p) => p.name));
     });
 
-    test('Step 10 - Compare every page with the standard_user baseline', async ({ visual }, testInfo) => {
+    test('Step 10 - Complete an order and click on "Generate PDF order"', async ({ login, checkoutOverview, edgeCases }) => {
+      await login.loginAs(user);
+      await checkoutOverview.placeOrder(data.customer, RED_T_SHIRT);
+      const receipt = await edgeCases.downloadPdfReceipt(checkoutOverview.generatePdfButton);
+      for (const line of data.pdfLines.performanceGlitch) {
+        expect.soft(receipt.lines, `receipt line "${line}"`).toContain(line);
+      }
+    });
+
+    test('Step 11 - Open the hidden page /inventory-long.html, sort and add every product', async ({ login, specialUsers }) => {
+      await login.loginAs(user);
+      expect(await specialUsers.checkLongProductList()).toEqual(data.longPage.correctResult);
+    });
+
+    test('Step 12 - Compare every page with the standard_user baseline', async ({ visual }, testInfo) => {
       test.skip(visual.isUpdatingBaseline(testInfo), 'Only 8 Visual › Case 1 writes the baseline');
       await expectPagesToMatchBaseline(visual, user, [
         'products',
@@ -390,7 +417,7 @@ test.describe('6 Special Users', () => {
       ]);
     });
 
-    test('Step 11 - With Backpack and Bike Light in the cart open checkout-step-two.html directly', async ({ login, checkoutOverview }) => {
+    test('Step 13 - With Backpack and Bike Light in the cart open checkout-step-two.html directly', async ({ login, checkoutOverview }) => {
       await login.loginAs(user);
       await checkoutOverview.addToCart(BACKPACK, BIKE_LIGHT);
       await checkoutOverview.openDirectly();
@@ -399,7 +426,7 @@ test.describe('6 Special Users', () => {
       await expect(checkoutOverview.total).toHaveText(data.orderTotals.total);
     });
 
-    test('Step 12 - Check the Dynamic Catalog pages, the About link, the footer links and the image alt texts', async ({ login, edgeCases }) => {
+    test('Step 14 - Check the Dynamic Catalog pages, the About link, the footer links and the image alt texts', async ({ login, edgeCases }) => {
       await login.loginAs(user);
       await expectDynamicCatalogFooterAndAltTexts(edgeCases);
     });
@@ -421,12 +448,12 @@ test.describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-20 | Severity: Medium | 6 Special Users › Verify the application with error_user
+     * BUG-21 | Severity: Medium | 6 Special Users › Verify the application with error_user
      * Step:     Select each of the 4 sort options.
      * Expected: The products are sorted accordingly.
      * Actual:   Every option – even the already selected "Name (A to Z)" – shows the alert "Sorting is broken! This error has been reported to Backtrace." and the order does not change.
      */
-    test('Step 2 - Select each of the 4 sort options', { annotation: { type: 'bug', description: 'BUG-20' } }, async ({ productSorting }) => {
+    test('Step 2 - Select each of the 4 sort options', { annotation: { type: 'bug', description: 'BUG-21' } }, async ({ productSorting }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       for (const sort of data.sortingCases) {
@@ -437,12 +464,12 @@ test.describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-21 | Severity: High | 6 Special Users › Verify the application with error_user
+     * BUG-22 | Severity: High | 6 Special Users › Verify the application with error_user
      * Step:     Click on the "Add to cart" button of every product.
      * Expected: The cart badge shows 6, every button shows "Remove".
      * Actual:   Only 3 products are added (badge 3). Console: "Uncaught Error: Failed to add item to the cart."
      */
-    test('Step 3 - Click on the "Add to cart" button of every product', { annotation: { type: 'bug', description: 'BUG-21' } }, async ({ specialUsers }) => {
+    test('Step 3 - Click on the "Add to cart" button of every product', { annotation: { type: 'bug', description: 'BUG-22' } }, async ({ specialUsers }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       const errors = specialUsers.collectPageErrors();
@@ -452,12 +479,12 @@ test.describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-22 | Severity: High | 6 Special Users › Verify the application with error_user
+     * BUG-23 | Severity: High | 6 Special Users › Verify the application with error_user
      * Step:     Click on the "Remove" button of the added products.
      * Expected: The products are removed, the cart badge disappears.
      * Actual:   Nothing happens. Console: "Uncaught Error: Failed to remove item from cart."
      */
-    test('Step 4 - Click on the "Remove" button of the added products', { annotation: { type: 'bug', description: 'BUG-22' } }, async ({ specialUsers }) => {
+    test('Step 4 - Click on the "Remove" button of the added products', { annotation: { type: 'bug', description: 'BUG-23' } }, async ({ specialUsers }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       // Precondition: add everything that can be added (3 products for error_user).
@@ -474,12 +501,12 @@ test.describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-23 | Severity: High | 6 Special Users › Verify the application with error_user
+     * BUG-24 | Severity: High | 6 Special Users › Verify the application with error_user
      * Step:     On the details pages click on "Add to cart", then on "Remove".
      * Expected: The product is added, then removed; the badge follows.
      * Actual:   Bolt T-Shirt, Fleece Jacket and Red T-Shirt cannot be added, "Remove" never works. Console: "Failed to add item to the cart." / "Failed to remove item from cart."
      */
-    test('Step 6 - On the details pages click on "Add to cart", then on "Remove"', { annotation: { type: 'bug', description: 'BUG-23' } }, async ({ specialUsers }) => {
+    test('Step 6 - On the details pages click on "Add to cart", then on "Remove"', { annotation: { type: 'bug', description: 'BUG-24' } }, async ({ specialUsers }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       const results = await specialUsers.addAndRemoveOnDetailsPages(ALL);
@@ -487,12 +514,12 @@ test.describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-24 | Severity: High | 6 Special Users › Verify the application with error_user
+     * BUG-25 | Severity: High | 6 Special Users › Verify the application with error_user
      * Step:     Go to checkout and type "John", "Tester", "1051" in the fields.
      * Expected: Every field contains the typed value.
      * Actual:   The Last Name field stays empty, nothing can be typed. Console: "TypeError: Cannot read properties of undefined (reading 'value')" on every key press.
      */
-    test('Step 7 - Go to checkout and type "John", "Tester", "1051" in the fields', { annotation: { type: 'bug', description: 'BUG-24' } }, async ({ checkoutInformation, specialUsers }) => {
+    test('Step 7 - Go to checkout and type "John", "Tester", "1051" in the fields', { annotation: { type: 'bug', description: 'BUG-25' } }, async ({ checkoutInformation, specialUsers }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       await checkoutInformation.openWith(BACKPACK);
@@ -505,12 +532,12 @@ test.describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-25 | Severity: High | 6 Special Users › Verify the application with error_user
+     * BUG-26 | Severity: High | 6 Special Users › Verify the application with error_user
      * Step:     Click on the "Continue" button with an empty Last Name.
      * Expected: The error "Error: Last Name is required" is displayed.
      * Actual:   No validation error – the Overview page opens with an empty Last Name.
      */
-    test('Step 8 - Click on the "Continue" button with an empty Last Name', { annotation: { type: 'bug', description: 'BUG-25' } }, async ({ checkoutInformation }) => {
+    test('Step 8 - Click on the "Continue" button with an empty Last Name', { annotation: { type: 'bug', description: 'BUG-26' } }, async ({ checkoutInformation }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       await checkoutInformation.openWith(BACKPACK);
@@ -519,12 +546,12 @@ test.describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-26 | Severity: Critical | 6 Special Users › Verify the application with error_user
+     * BUG-27 | Severity: Critical | 6 Special Users › Verify the application with error_user
      * Step:     Click on the "Finish" button.
      * Expected: The "Checkout: Complete!" page is displayed.
      * Actual:   Nothing happens, the order is not completed. Console: "TypeError: wa.cesetRart is not a function".
      */
-    test('Step 9 - Click on the "Finish" button', { annotation: { type: 'bug', description: 'BUG-26' } }, async ({ page, checkoutOverview, specialUsers }) => {
+    test('Step 9 - Click on the "Finish" button', { annotation: { type: 'bug', description: 'BUG-27' } }, async ({ page, checkoutOverview, specialUsers }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       await checkoutOverview.openWith(data.customer, BACKPACK);
@@ -535,40 +562,56 @@ test.describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-27 | Severity: Medium | 6 Special Users › Verify the application with error_user
+     * BUG-28 | Severity: Medium | 6 Special Users › Verify the application with error_user
      * Step:     Check the product descriptions on the details pages.
      * Expected: Every details page shows the product description.
      * Actual:   The description is missing on all 6 details pages.
      */
-    test('Step 10 - Check the product descriptions on the details pages', { annotation: { type: 'bug', description: 'BUG-27' } }, async ({ specialUsers }) => {
+    test('Step 10 - Check the product descriptions on the details pages', { annotation: { type: 'bug', description: 'BUG-28' } }, async ({ specialUsers }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       expect(await specialUsers.detailsDescriptions(ALL)).toEqual(ALL.map((p) => p.description));
     });
 
     /**
-     * BUG-28 | Severity: Medium | 6 Special Users › Verify the application with error_user
+     * BUG-29 | Severity: Medium | 6 Special Users › Verify the application with error_user
      * Step:     Open the Complete page (directly, because Finish does not work) and compare it with standard_user.
      * Expected: The "Generate PDF order" and "Back Home" buttons look the same as for standard_user.
      * Actual:   The "Generate PDF order" button is missing, "Back Home" is smaller (32 px instead of 54 px high) and moved.
      */
-    test('Step 11 - Open the Complete page directly and compare it with standard_user', { annotation: { type: 'bug', description: 'BUG-28' } }, async ({ checkoutOverview }) => {
+    test('Step 11 - Open the Complete page directly and compare it with standard_user', { annotation: { type: 'bug', description: 'BUG-29' } }, async ({ checkoutOverview }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       // Note from the automation: standard_user does not get this button either when the page is opened
-      // directly by URL – the button only appears after a real "Finish". So BUG-28 is most likely a
-      // consequence of BUG-26 (Finish does not work) + BUG-48 (the page can be opened directly).
+      // directly by URL – the button only appears after a real "Finish". So BUG-29 is most likely a
+      // consequence of BUG-27 (Finish does not work) + BUG-51 (the page can be opened directly).
       test.fail();
       await checkoutOverview.goto(URLS.checkoutComplete);
       await expect(checkoutOverview.completeHeader).toBeVisible();
       await expect(checkoutOverview.generatePdfButton).toBeVisible();
     });
 
-    test('Step 12 - Compare the other pages with the standard_user baseline', async ({ visual }, testInfo) => {
+    test('Step 12 - Click on the product images one by one', async ({ specialUsers }) => {
+      expect(await specialUsers.openedDetailsNamesViaImages(ALL)).toEqual(ALL.map((p) => p.name));
+    });
+
+    /**
+     * BUG-30 | Severity: Medium | 6 Special Users › Verify the application with error_user
+     * Step:     Open the hidden page /inventory-long.html.
+     * Expected: The 22 products work like for standard_user.
+     * Actual:   Same bugs as on the Products page: sorting shows the "Sorting is broken!" alert, only 11 of 22 "Add to cart" buttons work (11 console errors).
+     */
+    test('Step 13 - Open the hidden page /inventory-long.html', { annotation: { type: 'bug', description: 'BUG-30' } }, async ({ specialUsers }) => {
+      // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
+      test.fail();
+      expect(await specialUsers.checkLongProductList()).toEqual(data.longPage.correctResult);
+    });
+
+    test('Step 14 - Compare the other pages with the standard_user baseline', async ({ visual }, testInfo) => {
       test.skip(visual.isUpdatingBaseline(testInfo), 'Only 8 Visual › Case 1 writes the baseline');
       await expectPagesToMatchBaseline(visual, user, ['products', 'cart', 'checkoutInformation']);
     });
 
-    test('Step 13 - With Backpack and Bike Light in the cart open checkout-step-two.html directly', async ({ checkoutOverview }) => {
+    test('Step 15 - With Backpack and Bike Light in the cart open checkout-step-two.html directly', async ({ checkoutOverview }) => {
       await checkoutOverview.addToCart(BACKPACK, BIKE_LIGHT);
       await checkoutOverview.openDirectly();
       await expect(checkoutOverview.itemTotal).toHaveText(data.orderTotals.itemTotal);
@@ -576,7 +619,7 @@ test.describe('6 Special Users', () => {
       await expect(checkoutOverview.total).toHaveText(data.orderTotals.total);
     });
 
-    test('Step 14 - Check the Dynamic Catalog pages, the About link, the footer links and the image alt texts', async ({ edgeCases }) => {
+    test('Step 16 - Check the Dynamic Catalog pages, the About link, the footer links and the image alt texts', async ({ edgeCases }) => {
       await expectDynamicCatalogFooterAndAltTexts(edgeCases);
     });
   });
@@ -597,12 +640,12 @@ test.describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-29 | Severity: Medium | 6 Special Users › Verify the application with visual_user
+     * BUG-31 | Severity: Medium | 6 Special Users › Verify the application with visual_user
      * Step:     Check the product prices, reload the page and change the sorting.
      * Expected: The prices are the same as for standard_user (e.g. Backpack $29.99) and do not change.
      * Actual:   Every price is wrong and changes on every reload and every sort (Backpack $47.64, $57.04, $3.61, $20.45).
      */
-    test('Step 2 - Check the product prices, reload the page and change the sorting', { annotation: { type: 'bug', description: 'BUG-29' } }, async ({ page, productList }) => {
+    test('Step 2 - Check the product prices, reload the page and change the sorting', { annotation: { type: 'bug', description: 'BUG-31' } }, async ({ page, productList }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       expect.soft(await productList.displayedPrices(), 'after login').toEqual(data.correctPrices);
@@ -614,12 +657,12 @@ test.describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-30 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * BUG-32 | Severity: Low | 6 Special Users › Verify the application with visual_user
      * Step:     Check the price format.
      * Expected: Every price has two decimals (e.g. $6.90).
      * Actual:   Some prices miss the second decimal: "$6.9", "$93.3".
      */
-    test('Step 3 - Check the price format', { annotation: { type: 'bug', description: 'BUG-30' } }, async ({ specialUsers }) => {
+    test('Step 3 - Check the price format', { annotation: { type: 'bug', description: 'BUG-32' } }, async ({ specialUsers }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       const prices = await specialUsers.priceTextsOverRenders(data.priceFormatRenders, ['Name (Z to A)', 'Name (A to Z)']);
@@ -627,12 +670,12 @@ test.describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-31 | Severity: Medium | 6 Special Users › Verify the application with visual_user
+     * BUG-33 | Severity: Medium | 6 Special Users › Verify the application with visual_user
      * Step:     Select "Price (low to high)" and check the displayed prices.
      * Expected: The displayed prices are in ascending order.
      * Actual:   The list is sorted by the hidden real prices, so the displayed prices look unsorted (first item $35.47).
      */
-    test('Step 4 - Select "Price (low to high)" and check the displayed prices', { annotation: { type: 'bug', description: 'BUG-31' } }, async ({ productSorting }) => {
+    test('Step 4 - Select "Price (low to high)" and check the displayed prices', { annotation: { type: 'bug', description: 'BUG-33' } }, async ({ productSorting }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       await productSorting.selectSort('Price (low to high)');
@@ -645,13 +688,13 @@ test.describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-32 | Severity: Medium | 6 Special Users › Verify the application with visual_user
+     * BUG-34 | Severity: Medium | 6 Special Users › Verify the application with visual_user
      * Step:     Open the cart and compare the prices with the Products page.
      * Expected: The prices in the cart match the Products page.
      * Actual:   The cart shows different (the real) prices, e.g. Backpack $29.99 vs $57.04 on the list.
      *           Intermittent: it happens only after about every 2nd–6th login, so the test repeats the step.
      */
-    test('Step 6 - Open the cart and compare the prices with the Products page', { annotation: { type: 'bug', description: 'BUG-32' } }, async ({ login, specialUsers }) => {
+    test('Step 6 - Open the cart and compare the prices with the Products page', { annotation: { type: 'bug', description: 'BUG-34' } }, async ({ login, specialUsers }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       test.setTimeout(120_000);
@@ -660,12 +703,12 @@ test.describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-33 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * BUG-35 | Severity: Low | 6 Special Users › Verify the application with visual_user
      * Step:     Check the product images.
      * Expected: Every product shows its own, correct image.
      * Actual:   Sauce Labs Backpack shows a wrong image (dog photo, sl-404.jpg).
      */
-    test('Step 7 - Check the product images', { annotation: { type: 'bug', description: 'BUG-33' } }, async ({ productList }) => {
+    test('Step 7 - Check the product images', { annotation: { type: 'bug', description: 'BUG-35' } }, async ({ productList }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       const sources = await productList.imageSources();
@@ -673,12 +716,12 @@ test.describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-34 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * BUG-36 | Severity: Low | 6 Special Users › Verify the application with visual_user
      * Step:     Check the position of the cart icon.
      * Expected: The cart icon is in the top right corner of the header.
      * Actual:   The cart icon is displayed in the middle, below the "Swag Labs" title – on every page (Products, details, Cart, Checkout, Complete, Dynamic Catalog).
      */
-    test('Step 8 - Check the position of the cart icon', { annotation: { type: 'bug', description: 'BUG-34' } }, async ({ specialUsers }) => {
+    test('Step 8 - Check the position of the cart icon', { annotation: { type: 'bug', description: 'BUG-36' } }, async ({ specialUsers }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       const position = await specialUsers.cartIconPosition();
@@ -687,12 +730,12 @@ test.describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-35 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * BUG-37 | Severity: Low | 6 Special Users › Verify the application with visual_user
      * Step:     Check the alignment of the product names.
      * Expected: Every product name is left-aligned.
      * Actual:   "Sauce Labs Bolt T-Shirt" and "Sauce Labs Fleece Jacket" are right-aligned.
      */
-    test('Step 9 - Check the alignment of the product names', { annotation: { type: 'bug', description: 'BUG-35' } }, async ({ specialUsers }) => {
+    test('Step 9 - Check the alignment of the product names', { annotation: { type: 'bug', description: 'BUG-37' } }, async ({ specialUsers }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       const rightAligned = (await specialUsers.productNameAlignments()).filter((n) => n.textAlign === 'right');
@@ -700,12 +743,12 @@ test.describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-36 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * BUG-38 | Severity: Low | 6 Special Users › Verify the application with visual_user
      * Step:     Check the alignment of the "Add to cart" buttons.
      * Expected: Every button is aligned inside its product card.
      * Actual:   The button of "Test.allTheThings() T-Shirt (Red)" sticks out of the card on the right.
      */
-    test('Step 10 - Check the alignment of the "Add to cart" buttons', { annotation: { type: 'bug', description: 'BUG-36' } }, async ({ specialUsers }) => {
+    test('Step 10 - Check the alignment of the "Add to cart" buttons', { annotation: { type: 'bug', description: 'BUG-38' } }, async ({ specialUsers }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       expect(await specialUsers.buttonsOutsideTheirCard(ALL)).toEqual([]);
@@ -719,12 +762,12 @@ test.describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-37 | Severity: Medium | 6 Special Users › Verify the application with visual_user
+     * BUG-39 | Severity: Medium | 6 Special Users › Verify the application with visual_user
      * Step:     Check the position of the "Checkout" button on the Cart page.
      * Expected: The button is below the cart list, on the right.
      * Actual:   The button is moved to the very top of the page (y = 0), into the header.
      */
-    test('Step 12 - Check the position of the "Checkout" button on the Cart page', { annotation: { type: 'bug', description: 'BUG-37' } }, async ({ cart, specialUsers }) => {
+    test('Step 12 - Check the position of the "Checkout" button on the Cart page', { annotation: { type: 'bug', description: 'BUG-39' } }, async ({ cart, specialUsers }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       await cart.addToCart(BACKPACK);
@@ -732,13 +775,41 @@ test.describe('6 Special Users', () => {
       expect(await specialUsers.isCheckoutButtonBelowCartList()).toBe(true);
     });
 
+    test('Step 13 - Click on the product images one by one', async ({ specialUsers }) => {
+      expect(await specialUsers.openedDetailsNamesViaImages(ALL)).toEqual(ALL.map((p) => p.name));
+    });
+
+    test('Step 14 - Complete an order and click on "Generate PDF order"', async ({ checkoutOverview, edgeCases }) => {
+      // The list shows random prices (BUG-31), but the receipt must contain the real ones.
+      await checkoutOverview.placeOrder(data.customer, BACKPACK, BIKE_LIGHT);
+      const receipt = await edgeCases.downloadPdfReceipt(checkoutOverview.generatePdfButton);
+      for (const line of data.pdfLines.visual) {
+        expect.soft(receipt.lines, `receipt line "${line}"`).toContain(line);
+      }
+    });
+
     /**
-     * BUG-34 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * BUG-40 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * Step:     Open the hidden page /inventory-long.html.
+     * Expected: The page looks like for standard_user.
+     * Actual:   Same visual bugs: random prices, wrong Backpack image, misplaced cart icon; the 3rd and 4th names are right-aligned and the button of the 6th item (Bolt T-Shirt (XL)) sticks out – the bugs follow the list position, not the product.
+     */
+    test('Step 15 - Open the hidden page /inventory-long.html', { annotation: { type: 'bug', description: 'BUG-40' } }, async ({ specialUsers }) => {
+      // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
+      test.fail();
+      await specialUsers.openLongProducts();
+      expect.soft(await specialUsers.brokenImageCount(), 'broken images').toBe(0);
+      const rightAligned = (await specialUsers.productNameAlignments()).filter((n) => n.textAlign === 'right');
+      expect.soft(rightAligned, 'right-aligned product names').toEqual([]);
+    });
+
+    /**
+     * BUG-36 | Severity: Low | 6 Special Users › Verify the application with visual_user
      * Step:     Check the position of the cart icon.
      * Expected: The cart icon is in the top right corner of the header.
      * Actual:   The cart icon is displayed in the middle, below the "Swag Labs" title – on every page (Products, details, Cart, Checkout, Complete, Dynamic Catalog).
      */
-    test('Step 13 - Compare the other pages with the standard_user baseline', { annotation: { type: 'bug', description: 'BUG-34' } }, async ({ visual }, testInfo) => {
+    test('Step 16 - Compare the other pages with the standard_user baseline', { annotation: { type: 'bug', description: 'BUG-36' } }, async ({ visual }, testInfo) => {
       test.skip(visual.isUpdatingBaseline(testInfo), 'Only 8 Visual › Case 1 writes the baseline');
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       // The page-by-page comparison of visual_user is in 8 Visual › Case 3.
@@ -746,7 +817,7 @@ test.describe('6 Special Users', () => {
       await expectPagesToMatchBaseline(visual, user, ['productDetails']);
     });
 
-    test('Step 14 - With Backpack and Bike Light in the cart open checkout-step-two.html directly', async ({ checkoutOverview }) => {
+    test('Step 17 - With Backpack and Bike Light in the cart open checkout-step-two.html directly', async ({ checkoutOverview }) => {
       await checkoutOverview.addToCart(BACKPACK, BIKE_LIGHT);
       await checkoutOverview.openDirectly();
       await expect(checkoutOverview.itemTotal).toHaveText(data.orderTotals.itemTotal);
@@ -754,7 +825,7 @@ test.describe('6 Special Users', () => {
       await expect(checkoutOverview.total).toHaveText(data.orderTotals.total);
     });
 
-    test('Step 15 - Check the Dynamic Catalog pages, the About link, the footer links and the image alt texts', async ({ edgeCases }) => {
+    test('Step 18 - Check the Dynamic Catalog pages, the About link, the footer links and the image alt texts', async ({ edgeCases }) => {
       await expectDynamicCatalogFooterAndAltTexts(edgeCases);
     });
   });
@@ -772,12 +843,12 @@ test.describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-38 | Severity: Critical | 6 Special Users › Verify that carts are separated between users
+     * BUG-41 | Severity: Critical | 6 Special Users › Verify that carts are separated between users
      * Step:     Log in as "visual_user" and check the cart.
      * Expected: The cart of visual_user is empty.
      * Actual:   The cart contains the 3 products of error_user (badge 3) – logout does not clear the cart.
      */
-    test('Step 2 - Log in as "visual_user" and check the cart', { annotation: { type: 'bug', description: 'BUG-38' } }, async ({ login, cart }) => {
+    test('Step 2 - Log in as "visual_user" and check the cart', { annotation: { type: 'bug', description: 'BUG-41' } }, async ({ login, cart }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       await login.loginAs(data.users.error);

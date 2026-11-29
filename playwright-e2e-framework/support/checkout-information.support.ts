@@ -11,6 +11,9 @@ export class CheckoutInformationSupport extends BaseSupport {
   readonly cancelButton: Locator;
   readonly continueButton: Locator;
   readonly errorMessage: Locator;
+  readonly errorCloseButton: Locator;
+  /** The red "x" icons of the fields with an error. */
+  readonly errorIcons: Locator;
 
   /** Composition: the cart methods are reused to reach this page. */
   private readonly cart: CartSupport;
@@ -23,6 +26,8 @@ export class CheckoutInformationSupport extends BaseSupport {
     this.cancelButton = page.getByTestId('cancel');
     this.continueButton = page.getByTestId('continue');
     this.errorMessage = page.getByTestId('error');
+    this.errorCloseButton = page.getByTestId('error-button');
+    this.errorIcons = page.locator('.error_icon');
     this.cart = new CartSupport(page);
   }
 

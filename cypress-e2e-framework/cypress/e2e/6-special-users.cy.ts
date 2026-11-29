@@ -24,6 +24,7 @@ import visualData from '../fixtures/visual.json';
 const ALL = ALL_PRODUCTS;
 const [BACKPACK, BIKE_LIGHT] = products(data.orderProducts) as [typeof PRODUCTS.backpack, typeof PRODUCTS.bikeLight];
 const ADDABLE = products(data.addableByProblemAndErrorUser);
+const RED_T_SHIRT = PRODUCTS.redTShirt;
 const ALL_SORTS = [sortingData.nameAToZ, sortingData.nameZToA, sortingData.priceLowToHigh, sortingData.priceHighToLow];
 const SORTS_WITHOUT_DEFAULT = ALL_SORTS.slice(1);
 const ALL_NAMES = ALL.map((p) => p.name);
@@ -226,7 +227,27 @@ describe('6 Special Users', () => {
       overview.cartBadge().should('not.exist');
     });
 
-    it('Step 14 - Check the Dynamic Catalog pages, the footer links and the image alt texts', () => {
+    /**
+     * BUG-14 | Severity: High | 6 Special Users › Verify the application with problem_user
+     * Step:     Click on the product IMAGES (not the names) one by one.
+     * Expected: Every image opens its own product.
+     * Actual:   The images open the wrong product too (next id), the Fleece Jacket image opens "ITEM NOT FOUND".
+     */
+    itKnownBug('Step 14 - Click on the product IMAGES (not the names) one by one', 'BUG-14', () => {
+      specialUsers.openedDetailsNamesViaImages(ALL).should('deep.equal', ALL_NAMES);
+    });
+
+    /**
+     * BUG-15 | Severity: Medium | 6 Special Users › Verify the application with problem_user
+     * Step:     Open the hidden page /inventory-long.html.
+     * Expected: The 22 products work like for standard_user.
+     * Actual:   Same bugs as on the Products page: all 22 images broken, sorting does not work, only 11 of 22 "Add to cart" buttons react.
+     */
+    itKnownBug('Step 15 - Open the hidden page /inventory-long.html', 'BUG-15', () => {
+      specialUsers.checkLongProductList().should('deep.equal', data.longPage.correctResult);
+    });
+
+    it('Step 16 - Check the Dynamic Catalog pages, the footer links and the image alt texts', () => {
       // The About link of problem_user is BUG-11 (Step 11), so it is not checked here again.
       expectDynamicCatalogFooterAndAltTexts({ checkAbout: false });
     });
@@ -237,12 +258,12 @@ describe('6 Special Users', () => {
     const user = USERS.performanceGlitch;
 
     /**
-     * BUG-14 | Severity: Medium | 6 Special Users › Verify the application with performance_glitch_user
+     * BUG-16 | Severity: Medium | 6 Special Users › Verify the application with performance_glitch_user
      * Step:     Log in as "performance_glitch_user".
      * Expected: The Products page is displayed within 2 seconds.
      * Actual:   The Products page appears after ~5.0 s (5005 ms).
      */
-    itKnownBug('Step 1 - Log in as "performance_glitch_user"', 'BUG-14', () => {
+    itKnownBug('Step 1 - Log in as "performance_glitch_user"', 'BUG-16', () => {
       login.open();
       specialUsers
         .measureUntilVisible(() => login.login(user), () => specialUsers.inventoryList({ timeout: 15_000 }))
@@ -263,12 +284,12 @@ describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-15 | Severity: Medium | 6 Special Users › Verify the application with performance_glitch_user
+     * BUG-17 | Severity: Medium | 6 Special Users › Verify the application with performance_glitch_user
      * Step:     Open a product, then click on "Back to products".
      * Expected: The Products page is displayed within 2 seconds.
      * Actual:   The Products page loads in ~5.0 s (5005 ms).
      */
-    itKnownBug('Step 4 - Open a product, then click on "Back to products"', 'BUG-15', () => {
+    itKnownBug('Step 4 - Open a product, then click on "Back to products"', 'BUG-17', () => {
       cy.loginAs(user);
       productList.openProductDetailsById(BACKPACK.id);
       specialUsers
@@ -277,12 +298,12 @@ describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-16 | Severity: Medium | 6 Special Users › Verify the application with performance_glitch_user
+     * BUG-18 | Severity: Medium | 6 Special Users › Verify the application with performance_glitch_user
      * Step:     Open the cart and click on "Continue Shopping".
      * Expected: The Products page is displayed within 2 seconds.
      * Actual:   The Products page loads in ~5.0 s (5003 ms).
      */
-    itKnownBug('Step 5 - Open the cart and click on "Continue Shopping"', 'BUG-16', () => {
+    itKnownBug('Step 5 - Open the cart and click on "Continue Shopping"', 'BUG-18', () => {
       cy.loginAs(user);
       cart.openCart();
       specialUsers
@@ -299,12 +320,12 @@ describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-17 | Severity: Medium | 6 Special Users › Verify the application with performance_glitch_user
+     * BUG-19 | Severity: Medium | 6 Special Users › Verify the application with performance_glitch_user
      * Step:     Click on the "Back Home" button.
      * Expected: The Products page is displayed within 2 seconds.
      * Actual:   The Products page loads in ~5.0 s (5002 ms).
      */
-    itKnownBug('Step 7 - Click on the "Back Home" button', 'BUG-17', () => {
+    itKnownBug('Step 7 - Click on the "Back Home" button', 'BUG-19', () => {
       cy.loginAs(user);
       overview.placeOrder(CUSTOMER, BACKPACK);
       specialUsers
@@ -313,12 +334,12 @@ describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-18 | Severity: Medium | 6 Special Users › Verify the application with performance_glitch_user
+     * BUG-20 | Severity: Medium | 6 Special Users › Verify the application with performance_glitch_user
      * Step:     Click on "All Items" in the menu and on "Cancel" on the Overview page.
      * Expected: The Products page is displayed within 2 seconds.
      * Actual:   Both take ~5.0 s (5008 ms / 5007 ms).
      */
-    itKnownBug('Step 8 - Click on "All Items" in the menu and on "Cancel" on the Overview page', 'BUG-18', () => {
+    itKnownBug('Step 8 - Click on "All Items" in the menu and on "Cancel" on the Overview page', 'BUG-20', () => {
       cy.loginAs(user);
       specialUsers.openCart();
       specialUsers.openMenu();
@@ -337,34 +358,35 @@ describe('6 Special Users', () => {
         });
     });
 
-    /**
-     * BUG-19 | Severity: Low | 6 Special Users › Verify the application with performance_glitch_user
-     * Step:     Open Dynamic Catalog › Spinner and measure until the products appear.
-     * Expected: About the same as for standard_user (~1.9 s).
-     * Actual:   The products appear after ~2.95 s – about 1 s slower than for standard_user.
-     *
-     * Cannot be automated reliably: the automated runs showed that the Spinner delay is RANDOM for
-     * every user (0.9 – 2.9 s), so a timing assertion would be flaky either way → skipped (pending).
-     */
-    it.skip('Step 9 - Open Dynamic Catalog › Spinner and measure until the products appear [BUG-19]', () => {
+    it('Step 9 - Click on the product images one by one', () => {
       cy.loginAs(user);
-      edgeCases.openDynamicCatalogMenu();
-      specialUsers
-        .measureUntilVisible(() => edgeCases.spinnerLink().click(), () => edgeCases.spinnerProducts({ timeout: 15_000 }).first())
-        .should('be.lessThan', data.maxLoadTimeMs);
+      specialUsers.openedDetailsNamesViaImages(ALL).should('deep.equal', ALL_NAMES);
     });
 
-    it('Step 10 - Compare every page with the standard_user baseline', function () {
+    it('Step 10 - Complete an order and click on "Generate PDF order"', () => {
+      cy.loginAs(user);
+      overview.placeOrder(CUSTOMER, RED_T_SHIRT);
+      edgeCases.downloadPdfReceipt(overview.generatePdfButton).then((receipt) => {
+        expect(receipt.lines).to.include.members(data.pdfLines.performanceGlitch);
+      });
+    });
+
+    it('Step 11 - Open the hidden page /inventory-long.html, sort and add every product', () => {
+      cy.loginAs(user);
+      specialUsers.checkLongProductList().should('deep.equal', data.longPage.correctResult);
+    });
+
+    it('Step 12 - Compare every page with the standard_user baseline', function () {
       skipWhileUpdatingBaseline(this);
       expectPagesToMatchBaseline(user, ['products', 'productDetails', 'cart', 'checkoutInformation', 'checkoutOverview', 'checkoutComplete']);
     });
 
-    it('Step 11 - With Backpack and Bike Light in the cart open checkout-step-two.html directly', () => {
+    it('Step 13 - With Backpack and Bike Light in the cart open checkout-step-two.html directly', () => {
       cy.loginAs(user);
       expectCorrectDirectOverviewTotals();
     });
 
-    it('Step 12 - Check the Dynamic Catalog pages, the About link, the footer links and the image alt texts', () => {
+    it('Step 14 - Check the Dynamic Catalog pages, the About link, the footer links and the image alt texts', () => {
       cy.loginAs(user);
       expectDynamicCatalogFooterAndAltTexts();
     });
@@ -382,12 +404,12 @@ describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-20 | Severity: Medium | 6 Special Users › Verify the application with error_user
+     * BUG-21 | Severity: Medium | 6 Special Users › Verify the application with error_user
      * Step:     Select each of the 4 sort options.
      * Expected: The products are sorted accordingly.
      * Actual:   Every option – even the already selected "Name (A to Z)" – shows the alert "Sorting is broken! This error has been reported to Backtrace." and the order does not change.
      */
-    itKnownBug('Step 2 - Select each of the 4 sort options', 'BUG-20', () => {
+    itKnownBug('Step 2 - Select each of the 4 sort options', 'BUG-21', () => {
       const result: { alerts: string[]; names: string[] }[] = [];
       ALL_SORTS.forEach((sort) => {
         sorting.selectSortAndCollectAlerts(sort.option).then((alerts) => {
@@ -398,24 +420,24 @@ describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-21 | Severity: High | 6 Special Users › Verify the application with error_user
+     * BUG-22 | Severity: High | 6 Special Users › Verify the application with error_user
      * Step:     Click on the "Add to cart" button of every product.
      * Expected: The cart badge shows 6, every button shows "Remove".
      * Actual:   Only 3 products are added (badge 3). Console: "Uncaught Error: Failed to add item to the cart."
      */
-    itKnownBug('Step 3 - Click on the "Add to cart" button of every product', 'BUG-21', () => {
+    itKnownBug('Step 3 - Click on the "Add to cart" button of every product', 'BUG-22', () => {
       specialUsers.clickAddToCartOfEvery(ALL);
       pageErrors().should('deep.equal', []);
       specialUsers.cartBadge().should('have.text', String(ALL.length));
     });
 
     /**
-     * BUG-22 | Severity: High | 6 Special Users › Verify the application with error_user
+     * BUG-23 | Severity: High | 6 Special Users › Verify the application with error_user
      * Step:     Click on the "Remove" button of the added products.
      * Expected: The products are removed, the cart badge disappears.
      * Actual:   Nothing happens. Console: "Uncaught Error: Failed to remove item from cart."
      */
-    itKnownBug('Step 4 - Click on the "Remove" button of the added products', 'BUG-22', () => {
+    itKnownBug('Step 4 - Click on the "Remove" button of the added products', 'BUG-23', () => {
       // Precondition: add everything that can be added (3 products for error_user).
       specialUsers.addToCart(...ADDABLE);
       specialUsers.cartBadge().should('have.text', String(ADDABLE.length));
@@ -429,22 +451,22 @@ describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-23 | Severity: High | 6 Special Users › Verify the application with error_user
+     * BUG-24 | Severity: High | 6 Special Users › Verify the application with error_user
      * Step:     On the details pages click on "Add to cart", then on "Remove".
      * Expected: The product is added, then removed; the badge follows.
      * Actual:   Bolt T-Shirt, Fleece Jacket and Red T-Shirt cannot be added, "Remove" never works. Console: "Failed to add item to the cart." / "Failed to remove item from cart."
      */
-    itKnownBug('Step 6 - On the details pages click on "Add to cart", then on "Remove"', 'BUG-23', () => {
+    itKnownBug('Step 6 - On the details pages click on "Add to cart", then on "Remove"', 'BUG-24', () => {
       specialUsers.addAndRemoveOnDetailsPages(ALL).should('deep.equal', ALL_ADDED_AND_REMOVED);
     });
 
     /**
-     * BUG-24 | Severity: High | 6 Special Users › Verify the application with error_user
+     * BUG-25 | Severity: High | 6 Special Users › Verify the application with error_user
      * Step:     Go to checkout and type "John", "Tester", "1051" in the fields.
      * Expected: Every field contains the typed value.
      * Actual:   The Last Name field stays empty, nothing can be typed. Console: "TypeError: Cannot read properties of undefined (reading 'value')" on every key press.
      */
-    itKnownBug('Step 7 - Go to checkout and type "John", "Tester", "1051" in the fields', 'BUG-24', () => {
+    itKnownBug('Step 7 - Go to checkout and type "John", "Tester", "1051" in the fields', 'BUG-25', () => {
       information.openWith(BACKPACK);
       information.fillCustomer(CUSTOMER);
       information.firstNameInput().should('have.value', CUSTOMER.firstName);
@@ -453,64 +475,78 @@ describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-25 | Severity: High | 6 Special Users › Verify the application with error_user
+     * BUG-26 | Severity: High | 6 Special Users › Verify the application with error_user
      * Step:     Click on the "Continue" button with an empty Last Name.
      * Expected: The error "Error: Last Name is required" is displayed.
      * Actual:   No validation error – the Overview page opens with an empty Last Name.
      */
-    itKnownBug('Step 8 - Click on the "Continue" button with an empty Last Name', 'BUG-25', () => {
+    itKnownBug('Step 8 - Click on the "Continue" button with an empty Last Name', 'BUG-26', () => {
       information.openWith(BACKPACK);
       information.submitCustomer({ firstName: CUSTOMER.firstName, postalCode: CUSTOMER.postalCode });
       information.errorMessage().should('have.text', data.lastNameRequiredError);
     });
 
     /**
-     * BUG-26 | Severity: Critical | 6 Special Users › Verify the application with error_user
+     * BUG-27 | Severity: Critical | 6 Special Users › Verify the application with error_user
      * Step:     Click on the "Finish" button.
      * Expected: The "Checkout: Complete!" page is displayed.
      * Actual:   Nothing happens, the order is not completed. Console: "TypeError: wa.cesetRart is not a function".
      */
-    itKnownBug('Step 9 - Click on the "Finish" button', 'BUG-26', () => {
+    itKnownBug('Step 9 - Click on the "Finish" button', 'BUG-27', () => {
       overview.openWith(CUSTOMER, BACKPACK);
       overview.finish();
       cy.location('pathname').should('eq', URLS.checkoutComplete);
     });
 
     /**
-     * BUG-27 | Severity: Medium | 6 Special Users › Verify the application with error_user
+     * BUG-28 | Severity: Medium | 6 Special Users › Verify the application with error_user
      * Step:     Check the product descriptions on the details pages.
      * Expected: Every details page shows the product description.
      * Actual:   The description is missing on all 6 details pages.
      */
-    itKnownBug('Step 10 - Check the product descriptions on the details pages', 'BUG-27', () => {
+    itKnownBug('Step 10 - Check the product descriptions on the details pages', 'BUG-28', () => {
       specialUsers.detailsDescriptions(ALL).should('deep.equal', ALL.map((p) => p.description));
     });
 
     /**
-     * BUG-28 | Severity: Medium | 6 Special Users › Verify the application with error_user
+     * BUG-29 | Severity: Medium | 6 Special Users › Verify the application with error_user
      * Step:     Open the Complete page (directly, because Finish does not work) and compare it with standard_user.
      * Expected: The "Generate PDF order" and "Back Home" buttons look the same as for standard_user.
      * Actual:   The "Generate PDF order" button is missing, "Back Home" is smaller (32 px instead of 54 px high) and moved.
      */
-    itKnownBug('Step 11 - Open the Complete page directly and compare it with standard_user', 'BUG-28', () => {
+    itKnownBug('Step 11 - Open the Complete page directly and compare it with standard_user', 'BUG-29', () => {
       // Note from the automation: standard_user does not get this button either when the page is opened
-      // directly by URL – it only appears after a real "Finish". So BUG-28 is most likely a consequence
-      // of BUG-26 (Finish does not work) + BUG-48 (the page can be opened directly).
+      // directly by URL – it only appears after a real "Finish". So BUG-29 is most likely a consequence
+      // of BUG-27 (Finish does not work) + BUG-51 (the page can be opened directly).
       cy.visit(URLS.checkoutComplete);
       overview.completeHeader().should('be.visible');
       overview.generatePdfButton().should('be.visible');
     });
 
-    it('Step 12 - Compare the other pages with the standard_user baseline', function () {
+    it('Step 12 - Click on the product images one by one', () => {
+      specialUsers.openedDetailsNamesViaImages(ALL).should('deep.equal', ALL_NAMES);
+    });
+
+    /**
+     * BUG-30 | Severity: Medium | 6 Special Users › Verify the application with error_user
+     * Step:     Open the hidden page /inventory-long.html.
+     * Expected: The 22 products work like for standard_user.
+     * Actual:   Same bugs as on the Products page: sorting shows the "Sorting is broken!" alert, only 11 of 22 "Add to cart" buttons work (11 console errors).
+     */
+    itKnownBug('Step 13 - Open the hidden page /inventory-long.html', 'BUG-30', () => {
+      specialUsers.checkLongProductList().should('deep.equal', data.longPage.correctResult);
+    });
+
+    it('Step 14 - Compare the other pages with the standard_user baseline', function () {
       skipWhileUpdatingBaseline(this);
       expectPagesToMatchBaseline(USERS.error, ['products', 'cart', 'checkoutInformation']);
     });
 
-    it('Step 13 - With Backpack and Bike Light in the cart open checkout-step-two.html directly', () => {
+    it('Step 15 - With Backpack and Bike Light in the cart open checkout-step-two.html directly', () => {
       expectCorrectDirectOverviewTotals();
     });
 
-    it('Step 14 - Check the Dynamic Catalog pages, the About link, the footer links and the image alt texts', () => {
+    it('Step 16 - Check the Dynamic Catalog pages, the About link, the footer links and the image alt texts', () => {
       expectDynamicCatalogFooterAndAltTexts();
     });
   });
@@ -529,12 +565,12 @@ describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-29 | Severity: Medium | 6 Special Users › Verify the application with visual_user
+     * BUG-31 | Severity: Medium | 6 Special Users › Verify the application with visual_user
      * Step:     Check the product prices, reload the page and change the sorting.
      * Expected: The prices are the same as for standard_user (e.g. Backpack $29.99) and do not change.
      * Actual:   Every price is wrong and changes on every reload and every sort (Backpack $47.64, $57.04, $3.61, $20.45).
      */
-    itKnownBug('Step 2 - Check the product prices, reload the page and change the sorting', 'BUG-29', () => {
+    itKnownBug('Step 2 - Check the product prices, reload the page and change the sorting', 'BUG-31', () => {
       const seen: number[][] = [];
       productList.displayedPrices().then((prices) => seen.push(prices));
       cy.reload();
@@ -546,12 +582,12 @@ describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-30 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * BUG-32 | Severity: Low | 6 Special Users › Verify the application with visual_user
      * Step:     Check the price format.
      * Expected: Every price has two decimals (e.g. $6.90).
      * Actual:   Some prices miss the second decimal: "$6.9", "$93.3".
      */
-    itKnownBug('Step 3 - Check the price format', 'BUG-30', () => {
+    itKnownBug('Step 3 - Check the price format', 'BUG-32', () => {
       // The prices are random, so 20 renders are checked.
       const format = new RegExp(data.priceFormat);
       specialUsers
@@ -560,12 +596,12 @@ describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-31 | Severity: Medium | 6 Special Users › Verify the application with visual_user
+     * BUG-33 | Severity: Medium | 6 Special Users › Verify the application with visual_user
      * Step:     Select "Price (low to high)" and check the displayed prices.
      * Expected: The displayed prices are in ascending order.
      * Actual:   The list is sorted by the hidden real prices, so the displayed prices look unsorted (first item $35.47).
      */
-    itKnownBug('Step 4 - Select "Price (low to high)" and check the displayed prices', 'BUG-31', () => {
+    itKnownBug('Step 4 - Select "Price (low to high)" and check the displayed prices', 'BUG-33', () => {
       sorting.selectSort('Price (low to high)');
       sorting.displayedPrices().then((prices) => expect(prices).to.deep.equal([...prices].sort((a, b) => a - b)));
     });
@@ -575,37 +611,37 @@ describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-32 | Severity: Medium | 6 Special Users › Verify the application with visual_user
+     * BUG-34 | Severity: Medium | 6 Special Users › Verify the application with visual_user
      * Step:     Open the cart and compare the prices with the Products page.
      * Expected: The prices in the cart match the Products page.
      * Actual:   The cart shows different (the real) prices, e.g. Backpack $29.99 vs $57.04 on the list.
      *           Intermittent: it happens only after about every 2nd–6th login, so the test repeats the step.
      */
-    itKnownBug('Step 6 - Open the cart and compare the prices with the Products page', 'BUG-32', () => {
+    itKnownBug('Step 6 - Open the cart and compare the prices with the Products page', 'BUG-34', () => {
       specialUsers.listAndCartPricesUntilDifferent(BACKPACK, data.cartPriceAttempts, USERS.visual).then((prices) => {
         prices.forEach(({ list, cart: cartPrice }, i) => expect(cartPrice, `cart price after login #${i + 1}`).to.equal(list));
       });
     });
 
     /**
-     * BUG-33 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * BUG-35 | Severity: Low | 6 Special Users › Verify the application with visual_user
      * Step:     Check the product images.
      * Expected: Every product shows its own, correct image.
      * Actual:   Sauce Labs Backpack shows a wrong image (dog photo, sl-404.jpg).
      */
-    itKnownBug('Step 7 - Check the product images', 'BUG-33', () => {
+    itKnownBug('Step 7 - Check the product images', 'BUG-35', () => {
       productList.imageSources().then((sources) => {
         expect(ALL.map((p, i) => sources[i]?.includes(p.image)), 'correct image of every product').to.deep.equal(ALL.map(() => true));
       });
     });
 
     /**
-     * BUG-34 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * BUG-36 | Severity: Low | 6 Special Users › Verify the application with visual_user
      * Step:     Check the position of the cart icon.
      * Expected: The cart icon is in the top right corner of the header.
      * Actual:   The cart icon is displayed in the middle, below the "Swag Labs" title – on every page (Products, details, Cart, Checkout, Complete, Dynamic Catalog).
      */
-    itKnownBug('Step 8 - Check the position of the cart icon', 'BUG-34', () => {
+    itKnownBug('Step 8 - Check the position of the cart icon', 'BUG-36', () => {
       specialUsers.cartIconPosition().then((position) => {
         expect(position.right, 'distance from the right edge').to.be.at.most(data.cartIcon.maxDistanceFromRightEdge);
         expect(position.top, 'distance from the top').to.be.at.most(data.cartIcon.maxTop);
@@ -613,22 +649,22 @@ describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-35 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * BUG-37 | Severity: Low | 6 Special Users › Verify the application with visual_user
      * Step:     Check the alignment of the product names.
      * Expected: Every product name is left-aligned.
      * Actual:   "Sauce Labs Bolt T-Shirt" and "Sauce Labs Fleece Jacket" are right-aligned.
      */
-    itKnownBug('Step 9 - Check the alignment of the product names', 'BUG-35', () => {
+    itKnownBug('Step 9 - Check the alignment of the product names', 'BUG-37', () => {
       specialUsers.rightAlignedNames().should('deep.equal', []);
     });
 
     /**
-     * BUG-36 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * BUG-38 | Severity: Low | 6 Special Users › Verify the application with visual_user
      * Step:     Check the alignment of the "Add to cart" buttons.
      * Expected: Every button is aligned inside its product card.
      * Actual:   The button of "Test.allTheThings() T-Shirt (Red)" sticks out of the card on the right.
      */
-    itKnownBug('Step 10 - Check the alignment of the "Add to cart" buttons', 'BUG-36', () => {
+    itKnownBug('Step 10 - Check the alignment of the "Add to cart" buttons', 'BUG-38', () => {
       specialUsers.buttonsOutsideTheirCard(ALL).should('deep.equal', []);
     });
 
@@ -640,35 +676,62 @@ describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-37 | Severity: Medium | 6 Special Users › Verify the application with visual_user
+     * BUG-39 | Severity: Medium | 6 Special Users › Verify the application with visual_user
      * Step:     Check the position of the "Checkout" button on the Cart page.
      * Expected: The button is below the cart list, on the right.
      * Actual:   The button is moved to the very top of the page (y = 0), into the header.
      */
-    itKnownBug('Step 12 - Check the position of the "Checkout" button on the Cart page', 'BUG-37', () => {
+    itKnownBug('Step 12 - Check the position of the "Checkout" button on the Cart page', 'BUG-39', () => {
       cart.addToCart(BACKPACK);
       cart.openCart();
       specialUsers.isCheckoutButtonBelowCartList().should('equal', true);
     });
 
     /**
-     * BUG-34 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * BUG-36 | Severity: Low | 6 Special Users › Verify the application with visual_user
      * Step:     Check the position of the cart icon.
      * Expected: The cart icon is in the top right corner of the header.
      * Actual:   The cart icon is displayed in the middle, below the "Swag Labs" title – on every page (Products, details, Cart, Checkout, Complete, Dynamic Catalog).
      */
-    itKnownBug('Step 13 - Compare the other pages with the standard_user baseline', 'BUG-34', function () {
+    it('Step 13 - Click on the product images one by one', () => {
+      specialUsers.openedDetailsNamesViaImages(ALL).should('deep.equal', ALL_NAMES);
+    });
+
+    it('Step 14 - Complete an order and click on "Generate PDF order"', () => {
+      // The list shows random prices (BUG-31), but the receipt must contain the real ones.
+      overview.placeOrder(CUSTOMER, BACKPACK, BIKE_LIGHT);
+      edgeCases.downloadPdfReceipt(overview.generatePdfButton).then((receipt) => {
+        expect(receipt.lines).to.include.members(data.pdfLines.visual);
+      });
+    });
+
+    /**
+     * BUG-40 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * Step:     Open the hidden page /inventory-long.html.
+     * Expected: The page looks like for standard_user.
+     * Actual:   Same visual bugs: random prices, wrong Backpack image, misplaced cart icon; the 3rd and 4th names are right-aligned and the button of the 6th item (Bolt T-Shirt (XL)) sticks out – the bugs follow the list position, not the product.
+     */
+    itKnownBug('Step 15 - Open the hidden page /inventory-long.html', 'BUG-40', () => {
+      specialUsers.openLongProducts();
+      specialUsers.brokenImageCount().then((broken) => {
+        specialUsers.rightAlignedNames().then((rightAligned) => {
+          expect({ broken, rightAligned }, 'broken images and right-aligned names').to.deep.equal({ broken: 0, rightAligned: [] });
+        });
+      });
+    });
+
+    itKnownBug('Step 16 - Compare the other pages with the standard_user baseline', 'BUG-36', function () {
       skipWhileUpdatingBaseline(this);
       // The misplaced cart icon is on every page, so even the "clean" details page differs.
       // The page-by-page comparison of visual_user is in 8 Visual › Case 3.
       expectPagesToMatchBaseline(USERS.visual, ['productDetails']);
     });
 
-    it('Step 14 - With Backpack and Bike Light in the cart open checkout-step-two.html directly', () => {
+    it('Step 17 - With Backpack and Bike Light in the cart open checkout-step-two.html directly', () => {
       expectCorrectDirectOverviewTotals();
     });
 
-    it('Step 15 - Check the Dynamic Catalog pages, the About link, the footer links and the image alt texts', () => {
+    it('Step 18 - Check the Dynamic Catalog pages, the About link, the footer links and the image alt texts', () => {
       expectDynamicCatalogFooterAndAltTexts();
     });
   });
@@ -684,12 +747,12 @@ describe('6 Special Users', () => {
     });
 
     /**
-     * BUG-38 | Severity: Critical | 6 Special Users › Verify that carts are separated between users
+     * BUG-41 | Severity: Critical | 6 Special Users › Verify that carts are separated between users
      * Step:     Log in as "visual_user" and check the cart.
      * Expected: The cart of visual_user is empty.
      * Actual:   The cart contains the 3 products of error_user (badge 3) – logout does not clear the cart.
      */
-    itKnownBug('Step 2 - Log in as "visual_user" and check the cart', 'BUG-38', () => {
+    itKnownBug('Step 2 - Log in as "visual_user" and check the cart', 'BUG-41', () => {
       login.loginViaUi(USERS.error);
       login.addToCart(...ADDABLE);
       login.logout();

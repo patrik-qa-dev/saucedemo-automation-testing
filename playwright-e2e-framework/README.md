@@ -3,8 +3,8 @@
 [![E2E Tests](https://github.com/patrik-qa-dev/saucedemo-automation-testing/actions/workflows/e2e.yml/badge.svg)](https://github.com/patrik-qa-dev/saucedemo-automation-testing/actions/workflows/e2e.yml)
 ![Playwright](https://img.shields.io/badge/Playwright-1.65-2EAD33?logo=playwright&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-133%20passing-brightgreen)
-![Known bugs](https://img.shields.io/badge/known%20bugs-51%20automated-orange)
+![Tests](https://img.shields.io/badge/tests-159%20passing-brightgreen)
+![Known bugs](https://img.shields.io/badge/known%20bugs-64%20automated-orange)
 
 End-to-end and visual regression tests for **[saucedemo.com](https://www.saucedemo.com)** written with
 **Playwright + TypeScript**. Every automated test mirrors a manual test case from
@@ -28,11 +28,11 @@ testing is an automated test as well.
 | 4.1 Checkout Information | `4.1-checkout-information.spec.ts` | 6 | required fields, continue, cancel |
 | 4.2 Checkout Overview | `4.2-checkout-overview.spec.ts` | 3 | totals, finishing the order, cancel |
 | 5 Logout | `5-logout.spec.ts` | 3 | side menu, Reset App State, logout |
-| 6 Special Users | `6-special-users.spec.ts` | 57 | bug hunting with `problem_user`, `performance_glitch_user`, `error_user`, `visual_user`, cart leaking between users |
-| 7 Edge Cases | `7-edge-cases.spec.ts` | 24 | all details pages, Dynamic Catalog, links & accessibility, `id=99`, empty / invalid checkout, direct URLs, PDF receipt |
+| 6 Special Users | `6-special-users.spec.ts` | 66 | bug hunting with `problem_user`, `performance_glitch_user`, `error_user`, `visual_user` (image links, PDF receipt, the hidden page), cart leaking between users |
+| 7 Edge Cases | `7-edge-cases.spec.ts` | 40 | all details pages, Dynamic Catalog, links & accessibility, `id=99`, empty / invalid checkout, direct URLs, PDF receipt, the hidden page `/inventory-long.html`, unknown URL, session expiry, keyboard |
 | 8 Visual | `8-visual.spec.ts` | 21 | visual regression: baseline, `standard_user` vs baseline, `visual_user` vs baseline |
 
-**Known bugs:** all 51 bugs of the manual "Bugs" sheet are automated. A test of a known bug:
+**Known bugs:** all 64 bugs of the manual "Bugs" sheet are automated. A test of a known bug:
 
 - has the bug ticket (ID, severity, step, expected, actual) as a comment **above** the test,
 - carries a `bug` annotation (visible in the HTML report),
@@ -41,12 +41,15 @@ testing is an automated test as well.
 
 So the pipeline stays green, and the report still lists every open bug.
 
-Two findings of the automation that differ from the manual run:
+Findings of the automation:
 
-- **BUG-19** (Spinner of `performance_glitch_user` ~1 s slower) – the Spinner delay turned out to be random
-  for *every* user (0.9 – 2.9 s), so it cannot be asserted reliably. The test exists, marked `test.fixme()`.
-- **BUG-28** (no "Generate PDF order" button for `error_user`) – `standard_user` doesn't get this button
-  either when the Complete page is opened by URL. It is most likely a side effect of BUG-26 + BUG-48.
+- **Spinner of `performance_glitch_user`** – the manual run measured it ~1 s slower, but the automated runs
+  showed that the Spinner delay is random for *every* user (0.9 – 2.9 s). It was not a real bug, so the step and
+  its bug were removed from the manual workbook as well (the bugs were renumbered).
+- **BUG-34** (`visual_user`: cart price ≠ list price) is intermittent – it shows up after about every
+  2nd–6th login, so the test repeats the check with a fresh login until the prices differ (at most 30 times).
+- **BUG-29** (no "Generate PDF order" button for `error_user`) – `standard_user` doesn't get this button
+  either when the Complete page is opened by URL. It is most likely a side effect of BUG-27 + BUG-51.
 
 ---
 
@@ -132,7 +135,7 @@ The manual workbook and the code use the same names, so a manual case is easy to
 | Sheet **2.2 Product Sorting** › *Case 3.2 - Verify sorting by Price (high to low)* | `2.2 Product Sorting › Case 3.2 - Verify sorting by Price (high to low)` |
 | Sheet **5 Logout** › *Case 2 - Verify Reset App State* (Failed, BUG-01) | `5 Logout › Case 2 - Verify Reset App State` + `test.fail()` |
 | Sheet **6 Special Users** › *Case 1 …problem_user* › step 2 (BUG-02) | `6 Special Users › Case 1 - Verify the application with problem_user › Step 2 - Check the product images` |
-| Sheet **Bugs** › BUG-49 | `7 Edge Cases › Case 7 - Verify the "Generate PDF order" button › Step 2 - Compare the file name with the order date in the PDF` |
+| Sheet **Bugs** › BUG-52 | `7 Edge Cases › Case 7 - Verify the "Generate PDF order" button › Step 2 - Compare the file name with the order date in the PDF` |
 
 - In suites **1–5** one manual *Case* = one test; the manual steps are `test.step()`s (they appear in the report).
 - In suites **6 and 7** many cases mix passing and failing steps, so **every manual step is its own test**
@@ -147,7 +150,7 @@ The manual workbook and the code use the same names, so a manual case is easy to
 |---|---|---|
 | **8 Visual › Case 1 – Baseline** (`@baseline`) | `standard_user` | writes / checks the baseline of 7 pages: Login, Products, Product details, Cart, Checkout Information, Checkout Overview, Checkout Complete |
 | **8 Visual › Case 2 – Comparison with standard_user** | `standard_user` | every page matches the baseline → **passes** |
-| **8 Visual › Case 3 – Comparison with visual_user** | `visual_user` | must detect the visual bugs → `test.fail()` with BUG-29, 30, 33, 34, 35, 36, 37 (the login page is identical, it passes) |
+| **8 Visual › Case 3 – Comparison with visual_user** | `visual_user` | must detect the visual bugs → `test.fail()` with BUG-31, 32, 35, 36, 37, 38, 39 (the login page is identical, it passes) |
 
 **Stability:** fixed 1280×720 viewport, full-page screenshots, `animations: 'disabled'`, hidden caret,
 `scale: 'css'`, `maxDiffPixelRatio: 0.0002`. Before every screenshot all images are loaded and the fonts are ready.
@@ -170,7 +173,7 @@ When a comparison fails, Playwright attaches three images to the test in the HTM
 | `<page>-diff.png` | the baseline faded, **every different pixel in red** |
 
 The report also has a slider / side-by-side view. Example: in `8 Visual › Case 3 › 3.4 Cart page` the diff
-shows the cart icon moved below the title (BUG-34) and the "Checkout" button jumped to the top (BUG-37).
+shows the cart icon moved below the title (BUG-36) and the "Checkout" button jumped to the top (BUG-39).
 
 ### Updating the baseline
 

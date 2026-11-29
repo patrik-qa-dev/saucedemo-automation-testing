@@ -1,4 +1,4 @@
-import { type Locator, type Page } from '@playwright/test';
+import { type Dialog, type Locator, type Page } from '@playwright/test';
 import { type Product } from '@data/common.data';
 import { BaseSupport } from './common/base.support';
 import { ProductListSupport } from './product-list.support';
@@ -13,6 +13,15 @@ export interface AddRemoveResult {
 export interface ListAndCartPrice {
   list: string;
   cart: string;
+}
+
+/** What the hidden page /inventory-long.html does for a user (compared with standard_user's result). */
+export interface LongPageResult {
+  productCount: number;
+  brokenImages: number;
+  firstNameAfterZToA: string;
+  sortAlerts: string[];
+  addedProducts: number;
 }
 
 export interface NameAlignment {
@@ -61,7 +70,7 @@ export class SpecialUsersSupport extends BaseSupport {
 
   /**
    * Reads the price of a product on the Products page, adds it to the cart and reads its price in the cart.
-   * visual_user's cart shows a different price only intermittently (BUG-32, roughly every 2nd–6th fresh login),
+   * visual_user's cart shows a different price only intermittently (BUG-34, roughly every 2nd–6th fresh login),
    * so it is repeated – each attempt after `logInAgain` – until the two prices differ, at most `maxAttempts` times.
    * Returns every attempt; with the bug present, the last one has different prices.
    */
@@ -110,6 +119,58 @@ export class SpecialUsersSupport extends BaseSupport {
       opened.push((await this.productList.detailsName.textContent()) ?? '');
     }
     return opened;
+  }
+
+  /** Clicks on every product IMAGE (not the name) and returns the name shown on the opened details page. */
+  async openedDetailsNamesViaImages(products: readonly Product[]): Promise<string[]> {
+    const opened: string[] = [];
+    for (const product of products) {
+      await this.openProducts();
+      await this.productImageLink(product).click();
+      await this.waitForDetailsPage();
+      opened.push((await this.productList.detailsName.textContent()) ?? '');
+    }
+    return opened;
+  }
+
+  // ---------- hidden page /inventory-long.html ----------
+
+  /** Number of product images that show the broken "sl-404" picture. */
+  async brokenImageCount(): Promise<number> {
+    const sources = await this.productList.imageSources();
+    return sources.filter((src) => src.includes('sl-404')).length;
+  }
+
+  /**
+   * Checks the hidden page the same way for every user: number of products, broken images,
+   * sorting (Z to A) with the alerts it shows, and how many "Add to cart" buttons work.
+   */
+  async checkLongProductList(): Promise<LongPageResult> {
+    const sortAlerts: string[] = [];
+    const onDialog = async (dialog: Dialog): Promise<void> => {
+      sortAlerts.push(dialog.message());
+      await dialog.dismiss();
+    };
+    this.page.on('dialog', onDialog);
+    try {
+      await this.openLongProducts();
+      const productCount = await this.productNames.count();
+      const brokenImages = await this.brokenImageCount();
+      await this.sortDropdown.selectOption({ label: 'Name (Z to A)' });
+      const firstNameAfterZToA = (await this.productNames.first().textContent()) ?? '';
+
+      // Fresh page in the default order, then click on the button of every card.
+      await this.openLongProducts();
+      const cards = this.page.getByTestId('inventory-item');
+      const count = await cards.count();
+      for (let i = 0; i < count; i++) {
+        await cards.nth(i).locator('button').click();
+      }
+      const addedProducts = await this.page.locator('[data-test^="remove-"]').count();
+      return { productCount, brokenImages, firstNameAfterZToA, sortAlerts, addedProducts };
+    } finally {
+      this.page.off('dialog', onDialog);
+    }
   }
 
   /** Opens the details page of every product and tries "Add to cart" and "Remove" there. */

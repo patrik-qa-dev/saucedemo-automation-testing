@@ -72,39 +72,39 @@ test.describe('8 Visual', () => {
     });
 
     /**
-     * BUG-29 | Severity: Medium | 6 Special Users › Verify the application with visual_user
+     * BUG-31 | Severity: Medium | 6 Special Users › Verify the application with visual_user
      * Step:     Check the product prices, reload the page and change the sorting.
      * Expected: The prices are the same as for standard_user (e.g. Backpack $29.99) and do not change.
      * Actual:   Every price is wrong and changes on every reload and every sort (Backpack $47.64, $57.04, $3.61, $20.45).
      *
-     * BUG-30 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * BUG-32 | Severity: Low | 6 Special Users › Verify the application with visual_user
      * Step:     Check the price format.
      * Expected: Every price has two decimals (e.g. $6.90).
      * Actual:   Some prices miss the second decimal: "$6.9", "$93.3".
      *
-     * BUG-33 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * BUG-35 | Severity: Low | 6 Special Users › Verify the application with visual_user
      * Step:     Check the product images.
      * Expected: Every product shows its own, correct image.
      * Actual:   Sauce Labs Backpack shows a wrong image (dog photo, sl-404.jpg).
      *
-     * BUG-34 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * BUG-36 | Severity: Low | 6 Special Users › Verify the application with visual_user
      * Step:     Check the position of the cart icon.
      * Expected: The cart icon is in the top right corner of the header.
      * Actual:   The cart icon is displayed in the middle, below the "Swag Labs" title – on every page (Products, details, Cart, Checkout, Complete, Dynamic Catalog).
      *
-     * BUG-35 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * BUG-37 | Severity: Low | 6 Special Users › Verify the application with visual_user
      * Step:     Check the alignment of the product names.
      * Expected: Every product name is left-aligned.
      * Actual:   "Sauce Labs Bolt T-Shirt" and "Sauce Labs Fleece Jacket" are right-aligned.
      *
-     * BUG-36 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * BUG-38 | Severity: Low | 6 Special Users › Verify the application with visual_user
      * Step:     Check the alignment of the "Add to cart" buttons.
      * Expected: Every button is aligned inside its product card.
      * Actual:   The button of "Test.allTheThings() T-Shirt (Red)" sticks out of the card on the right.
      */
     test(
       '3.2 Products page',
-      { annotation: { type: 'bug', description: 'BUG-29, BUG-30, BUG-33, BUG-34, BUG-35, BUG-36' } },
+      { annotation: { type: 'bug', description: 'BUG-31, BUG-32, BUG-35, BUG-36, BUG-37, BUG-38' } },
       async ({ visual }) => {
         // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
         test.fail();
@@ -115,12 +115,12 @@ test.describe('8 Visual', () => {
     );
 
     /**
-     * BUG-34 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * BUG-36 | Severity: Low | 6 Special Users › Verify the application with visual_user
      * Step:     Check the position of the cart icon.
      * Expected: The cart icon is in the top right corner of the header.
      * Actual:   The cart icon is displayed in the middle, below the "Swag Labs" title – on every page (Products, details, Cart, Checkout, Complete, Dynamic Catalog).
      */
-    test('3.3 Product details page', { annotation: { type: 'bug', description: 'BUG-34' } }, async ({ visual }) => {
+    test('3.3 Product details page', { annotation: { type: 'bug', description: 'BUG-36' } }, async ({ visual }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       const page = pageOf('productDetails');
@@ -129,17 +129,17 @@ test.describe('8 Visual', () => {
     });
 
     /**
-     * BUG-34 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * BUG-36 | Severity: Low | 6 Special Users › Verify the application with visual_user
      * Step:     Check the position of the cart icon.
      * Expected: The cart icon is in the top right corner of the header.
      * Actual:   The cart icon is displayed in the middle, below the "Swag Labs" title – on every page (Products, details, Cart, Checkout, Complete, Dynamic Catalog).
      *
-     * BUG-37 | Severity: Medium | 6 Special Users › Verify the application with visual_user
+     * BUG-39 | Severity: Medium | 6 Special Users › Verify the application with visual_user
      * Step:     Check the position of the "Checkout" button on the Cart page.
      * Expected: The button is below the cart list, on the right.
      * Actual:   The button is moved to the very top of the page (y = 0), into the header.
      */
-    test('3.4 Cart page', { annotation: { type: 'bug', description: 'BUG-34, BUG-37' } }, async ({ visual }) => {
+    test('3.4 Cart page', { annotation: { type: 'bug', description: 'BUG-36, BUG-39' } }, async ({ visual }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       const page = pageOf('cart');
@@ -148,12 +148,12 @@ test.describe('8 Visual', () => {
     });
 
     /**
-     * BUG-34 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * BUG-36 | Severity: Low | 6 Special Users › Verify the application with visual_user
      * Step:     Check the position of the cart icon.
      * Expected: The cart icon is in the top right corner of the header.
      * Actual:   The cart icon is displayed in the middle, below the "Swag Labs" title – on every page (Products, details, Cart, Checkout, Complete, Dynamic Catalog).
      */
-    test('3.5 Checkout Information page', { annotation: { type: 'bug', description: 'BUG-34' } }, async ({ visual }) => {
+    test('3.5 Checkout Information page', { annotation: { type: 'bug', description: 'BUG-36' } }, async ({ visual }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       const page = pageOf('checkoutInformation');
@@ -162,12 +162,12 @@ test.describe('8 Visual', () => {
     });
 
     /**
-     * BUG-34 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * BUG-36 | Severity: Low | 6 Special Users › Verify the application with visual_user
      * Step:     Check the position of the cart icon.
      * Expected: The cart icon is in the top right corner of the header.
      * Actual:   The cart icon is displayed in the middle, below the "Swag Labs" title – on every page (Products, details, Cart, Checkout, Complete, Dynamic Catalog).
      */
-    test('3.6 Checkout Overview page', { annotation: { type: 'bug', description: 'BUG-34' } }, async ({ visual }) => {
+    test('3.6 Checkout Overview page', { annotation: { type: 'bug', description: 'BUG-36' } }, async ({ visual }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       const page = pageOf('checkoutOverview');
@@ -176,12 +176,12 @@ test.describe('8 Visual', () => {
     });
 
     /**
-     * BUG-34 | Severity: Low | 6 Special Users › Verify the application with visual_user
+     * BUG-36 | Severity: Low | 6 Special Users › Verify the application with visual_user
      * Step:     Check the position of the cart icon.
      * Expected: The cart icon is in the top right corner of the header.
      * Actual:   The cart icon is displayed in the middle, below the "Swag Labs" title – on every page (Products, details, Cart, Checkout, Complete, Dynamic Catalog).
      */
-    test('3.7 Checkout Complete page', { annotation: { type: 'bug', description: 'BUG-34' } }, async ({ visual }) => {
+    test('3.7 Checkout Complete page', { annotation: { type: 'bug', description: 'BUG-36' } }, async ({ visual }) => {
       // Known bug (see the ticket above) – the test is expected to fail until the bug is fixed.
       test.fail();
       const page = pageOf('checkoutComplete');

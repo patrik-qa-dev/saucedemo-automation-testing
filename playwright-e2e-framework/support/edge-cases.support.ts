@@ -140,6 +140,65 @@ export class EdgeCasesSupport extends BaseSupport {
     return messages;
   }
 
+  // ---------- hidden page /inventory-long.html (Case 8) ----------
+
+  async longPageProductNames(): Promise<string[]> {
+    await this.openLongProducts();
+    return this.productNames.allTextContents();
+  }
+
+  /** Clicks on a product name of the long list and waits for the details page. */
+  async openLongProductDetails(name: string): Promise<void> {
+    await this.openLongProducts();
+    await this.productNames.getByText(name, { exact: true }).first().click();
+    await this.waitForDetailsPage();
+  }
+
+  /** Adds size variants on the long list by the slug of their "Add to cart" button. */
+  async addLongVariantsToCart(slugs: readonly string[]): Promise<void> {
+    await this.openLongProducts();
+    for (const slug of slugs) {
+      await this.page.getByTestId(`add-to-cart-${slug}`).click();
+    }
+  }
+
+  // ---------- session and keyboard (Case 9) ----------
+
+  /** Expiry (Unix seconds) of the session-username cookie, -1 when there is no such cookie. */
+  async sessionCookieExpiry(): Promise<number> {
+    const cookie = (await this.page.context().cookies()).find((c) => c.name === 'session-username');
+    return cookie?.expires ?? -1;
+  }
+
+  /** The product ids kept in the browser's localStorage (the cart of the app). */
+  async cartInLocalStorage(): Promise<number[]> {
+    const value = await this.page.evaluate(() => localStorage.getItem('cart-contents'));
+    return value ? (JSON.parse(value) as number[]) : [];
+  }
+
+  /** data-test of the element that has the keyboard focus ("" for the page body). */
+  async focusedTestId(): Promise<string> {
+    return this.page.evaluate(() => document.activeElement?.getAttribute('data-test') ?? '');
+  }
+
+  /** Presses Tab `times` times from the top of the page and returns the data-test of every focused element. */
+  async tabOrder(times: number): Promise<string[]> {
+    const order: string[] = [];
+    for (let i = 0; i < times; i++) {
+      await this.page.keyboard.press('Tab');
+      order.push(await this.focusedTestId());
+    }
+    return order;
+  }
+
+  /** The style that can show the focus (outline, shadow, border) – to compare a focused and an unfocused field. */
+  async focusRelevantStyle(element: Locator): Promise<string> {
+    return element.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return `outline: ${style.outlineStyle} ${style.outlineWidth} ${style.outlineColor}; shadow: ${style.boxShadow}; border: ${style.borderColor}; background: ${style.backgroundColor}`;
+    });
+  }
+
   // ---------- PDF receipt ----------
 
   /** Clicks on "Generate PDF order", waits for the download and reads the text of the PDF. */

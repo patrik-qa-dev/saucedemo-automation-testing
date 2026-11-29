@@ -95,6 +95,8 @@ export const ALL_PRODUCTS: readonly Product[] = Object.values(PRODUCTS);
 export const URLS = {
   login: '/',
   inventory: '/inventory.html',
+  /** Hidden page with 22 products (size variants) – not linked anywhere in the UI. */
+  inventoryLong: '/inventory-long.html',
   cart: '/cart.html',
   checkoutStepOne: '/checkout-step-one.html',
   checkoutStepTwo: '/checkout-step-two.html',
@@ -106,6 +108,7 @@ export const URLS = {
 export const URL_PATTERNS = {
   login: /saucedemo\.com\/$/,
   inventory: /\/inventory\.html$/,
+  inventoryLong: /\/inventory-long\.html$/,
   productDetails: /\/inventory-item\.html\?id=\d+$/,
   cart: /\/cart\.html$/,
   checkoutStepOne: /\/checkout-step-one\.html$/,

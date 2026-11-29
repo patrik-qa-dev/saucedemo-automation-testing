@@ -79,5 +79,26 @@
     ],
     "fileNamePattern": "^swag-labs-order-\\d{4}-\\d{2}-\\d{2}_\\d{2}-\\d{2}-\\d{2}\\.pdf$",
     "shipToHeading": "SHIP TO"
-  }
+  },
+  "longPage": {
+    "productCount": 22,
+    "sizeVariant": "Sauce Labs Fleece Jacket (M)",
+    "variants": [
+      {
+        "slug": "sauce-labs-bolt-t-shirt-(m)",
+        "name": "Sauce Labs Bolt T-Shirt (M)"
+      },
+      {
+        "slug": "sauce-labs-fleece-jacket-(l)",
+        "name": "Sauce Labs Fleece Jacket (L)"
+      },
+      {
+        "slug": "test.allthethings()-t-shirt-(red)-(s)",
+        "name": "Test.allTheThings() T-Shirt (Red) (S)"
+      }
+    ]
+  },
+  "unknownUrl": "/valami-nem-letezo-oldal",
+  "sessionActivityWaitMs": 2000,
+  "loggedOutError": "^Epic sadface: You can only access '.+' when you are logged in.$"
 }

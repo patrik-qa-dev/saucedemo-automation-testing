@@ -46,6 +46,12 @@ export class BaseSupport {
     this.inventoryList({ timeout: 15_000 }).should('be.visible');
   }
 
+  /** Opens the hidden page /inventory-long.html (22 products). Slow users need ~10 s. */
+  openLongProducts(): void {
+    cy.visit(URLS.inventoryLong);
+    this.inventoryList({ timeout: 20_000 }).should('be.visible');
+  }
+
   openProductDetailsById(id: number): void {
     cy.visit(`${URLS.productDetails}${id}`);
     this.waitForDetailsPage();
@@ -90,6 +96,8 @@ export class BaseSupport {
   productButton = (product: Product): Element =>
     cy.get(`[data-test="add-to-cart-${product.slug}"], [data-test="remove-${product.slug}"]`);
   productTitleLink = (product: Product): Element => cy.getByTestId(`item-${product.id}-title-link`);
+  /** The image of a product card – it is a link to the details page, too. */
+  productImageLink = (product: Product): Element => cy.getByTestId(`item-${product.id}-img-link`);
 
   addToCart(...products: Product[]): void {
     products.forEach((product) => this.addToCartButton(product).click());
