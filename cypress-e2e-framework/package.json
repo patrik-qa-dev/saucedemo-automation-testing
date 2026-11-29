@@ -1,0 +1,22 @@
+{
+  "name": "cypress-e2e-framework",
+  "version": "1.0.0",
+  "description": "Cypress + TypeScript E2E test framework for saucedemo.com, mirroring the manual test cases 1:1",
+  "scripts": {
+    "test": "cypress run --browser chrome",
+    "test:functional": "cypress run --browser chrome --spec \"cypress/e2e/[1-7]*.cy.ts\"",
+    "test:visual": "cypress run --browser chrome --spec cypress/e2e/8-visual.cy.ts",
+    "test:visual:update": "cypress run --browser chrome --spec cypress/e2e/8-visual.cy.ts --expose updateBaseline=true",
+    "cy:open": "cypress open --e2e --browser chrome",
+    "typecheck": "tsc --noEmit -p cypress/tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "cypress": "^16.4.0",
+    "cypress-image-diff-js": "^2.8.0",
+    "cypress-mochawesome-reporter": "^5.0.0",
+    "typescript": "^5.9.3"
+  },
+  "private": true,
+  "license": "MIT"
+}

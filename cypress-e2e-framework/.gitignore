@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Cypress output (generated on every run)
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+cypress/reports/
+
+# Visual diff output – only the baseline is committed
+cypress-image-diff-screenshots/comparison/
+cypress-image-diff-screenshots/diff/
+cypress-image-diff-html-report/
+
+# Secrets and local settings
+.env
+.env.*
+cypress.env.json
+
+# Logs, build info, OS files
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
